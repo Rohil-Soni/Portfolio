@@ -1,0 +1,26 @@
+/* Shared section title block */
+.section-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  position: relative;
+  z-index: 10;
+}
+
+.section-header h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.5rem, 4vw, 2.8rem);
+  font-weight: 700;
+  background: linear-gradient(120deg, #5f4125, #98724b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.08em;
+}
+
+.section-header p {
+  margin-top: 0.8rem;
+  color: var(--text-dim);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  font-family: 'DM Sans', sans-serif;
+}

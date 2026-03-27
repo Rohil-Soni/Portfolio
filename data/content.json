@@ -1,0 +1,247 @@
+{
+  "title": "XR · Web · Game Developer Portfolio",
+  "heroTag": "// Available for hire · Open to collaboration",
+  "heroName": "Rohil Soni",
+  "heroSub": {
+    "prefix": "XR Developer",
+    "highlight": "Web Engineer",
+    "suffix": "Game Creator"
+  },
+  "navLabels": [
+    "▸ AR / VR / MR",
+    "▸ WebGL / Three.js",
+    "▸ Unity / Unreal",
+    "▸ Video Editing",
+    "▸ Graphic Designing"
+  ],
+  "statsTargets": {
+    "projects": 42,
+    "domains": 5,
+    "downloads": 500,
+    "downloadsSuffix": "K",
+    "years": 8
+  },
+  "contactLinks": [
+    {
+      "label": "✉ EMAIL",
+      "href": "#"
+    },
+    {
+      "label": "⬡ GITHUB",
+      "href": "#"
+    },
+    {
+      "label": "◈ LINKEDIN",
+      "href": "#"
+    },
+    {
+      "label": "▶ TWITTER",
+      "href": "#"
+    },
+    {
+      "label": "◉ ITCH.IO",
+      "href": "#"
+    }
+  ],
+  "cards": [
+    {
+      "domain": "Extended Reality",
+      "title": "XR DEVELOPMENT",
+      "desc": "Crafting immersive experiences across AR, VR, and MR platforms. From spatial UI design to hand-tracking interactions - building the next layer of reality.",
+      "icon": "🥽",
+      "accent": "#00f5ff",
+      "skills": [
+        "Unity XR",
+        "WebXR",
+        "ARCore",
+        "ARKit",
+        "Meta Quest",
+        "HoloLens",
+        "Spatial Audio"
+      ],
+      "projects": [
+        {
+          "name": "UrbanVerse AR",
+          "desc": "AR city planning tool letting architects visualize buildings in real space before construction.",
+          "status": "LIVE",
+          "icon": "🏙️",
+          "href": "#"
+        },
+        {
+          "name": "MindSpace VR",
+          "desc": "VR meditation and mental health platform with biofeedback integration for Quest 3.",
+          "status": "SHIPPED",
+          "icon": "🧠",
+          "href": "#"
+        },
+        {
+          "name": "MolecuLens",
+          "desc": "HoloLens 2 app for med students to interact with 3D molecular structures in mixed reality.",
+          "status": "BETA",
+          "icon": "🔬",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "domain": "WebGL / Three.js",
+      "title": "WEBGL EXPERIENCES",
+      "desc": "Building real-time 3D web experiences with Three.js and WebGL. From interactive product viewers to cinematic environments optimized for performance.",
+      "icon": "🌐",
+      "accent": "#ff2d78",
+      "skills": [
+        "Three.js",
+        "WebGL",
+        "GLSL",
+        "Postprocessing",
+        "R3F",
+        "GSAP"
+      ],
+      "projects": [
+        {
+          "name": "NeonShowroom",
+          "desc": "Real-time 3D product configurator with PBR materials, HDR lighting, and smooth camera choreography.",
+          "status": "LIVE",
+          "icon": "🛒",
+          "href": "#"
+        },
+        {
+          "name": "Atlas 3D Dashboard",
+          "desc": "Interactive geo-visualization dashboard with animated 3D scenes and streaming telemetry overlays.",
+          "status": "SHIPPED",
+          "icon": "📊",
+          "href": "#"
+        },
+        {
+          "name": "AudioVerse",
+          "desc": "Music visualizer driven by WebAudio and custom shaders with beat-reactive procedural geometry.",
+          "status": "OPEN SRC",
+          "icon": "🎵",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "domain": "Unity / Unreal",
+      "title": "UNITY & UNREAL",
+      "desc": "Developing gameplay systems, tools, and polished game loops across Unity and Unreal Engine with strong optimization and deployment workflows.",
+      "icon": "🎮",
+      "accent": "#a855f7",
+      "skills": [
+        "Unity C#",
+        "Unreal Blueprint",
+        "Unreal C++",
+        "Animation State",
+        "Addressables",
+        "Game UI",
+        "Profiling"
+      ],
+      "projects": [
+        {
+          "name": "Void Protocol",
+          "desc": "Unity co-op sci-fi shooter with networked combat systems and mission progression.",
+          "status": "STEAM",
+          "icon": "🚀",
+          "href": "#"
+        },
+        {
+          "name": "Abyss Reign",
+          "desc": "Unreal action RPG prototype featuring boss AI behavior trees and cinematic encounters.",
+          "status": "LIVE",
+          "icon": "🌊",
+          "href": "#"
+        },
+        {
+          "name": "Builder Toolkit",
+          "desc": "Reusable Unity editor tools that cut level-building time with modular placement workflows.",
+          "status": "WEB",
+          "icon": "🌿",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "domain": "Video Editing",
+      "title": "VIDEO EDITING",
+      "desc": "Editing cinematic reels, product showcases, and social campaigns with strong pacing, color balance, sound design, and narrative cuts.",
+      "icon": "🎬",
+      "accent": "#f59e0b",
+      "skills": [
+        "Premiere Pro",
+        "After Effects",
+        "DaVinci Resolve",
+        "Motion Graphics",
+        "Color Grading",
+        "Sound Cleanup",
+        "YouTube Shorts"
+      ],
+      "projects": [
+        {
+          "name": "Launch Film 2025",
+          "desc": "Brand launch video cut with motion-graphics overlays and dynamic rhythm-based transitions.",
+          "status": "OPEN SRC",
+          "icon": "🎞️",
+          "href": "#"
+        },
+        {
+          "name": "Social Reel Pack",
+          "desc": "Series of short-form edits optimized for high retention and vertical-first storytelling.",
+          "status": "LICENSED",
+          "icon": "📱",
+          "href": "#"
+        },
+        {
+          "name": "Creator Showcase",
+          "desc": "Multi-camera interview and product montage with cleaned audio and cinematic color pipeline.",
+          "status": "DEMO",
+          "icon": "🎨",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "domain": "Graphic Designing",
+      "title": "GRAPHIC DESIGNING",
+      "desc": "Designing visual systems for brand identity, social campaigns, UI assets, and presentations with clean hierarchy and consistent art direction.",
+      "icon": "🎨",
+      "accent": "#10b981",
+      "skills": [
+        "Photoshop",
+        "Illustrator",
+        "Figma",
+        "Brand Kits",
+        "Poster Design",
+        "Social Creatives",
+        "Typography"
+      ],
+      "projects": [
+        {
+          "name": "Nova Brand System",
+          "desc": "Complete visual identity pack with logo, palette, social templates, and brand documentation.",
+          "status": "PROTOTYPE",
+          "icon": "🧾",
+          "href": "#"
+        },
+        {
+          "name": "Campaign Creatives",
+          "desc": "Ad and social design set for seasonal campaign with consistent cross-platform visual language.",
+          "status": "SHIPPED",
+          "icon": "📣",
+          "href": "#"
+        },
+        {
+          "name": "UI Asset Library",
+          "desc": "Curated iconography and UI artwork system for consistent product screens and presentations.",
+          "status": "R&D",
+          "icon": "🖼️",
+          "href": "#"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "prefix": "CRAFTED WITH ▸ ",
+    "highlight": "THREE.JS + CANVAS + PURE CSS",
+    "suffix": " ▸ © 2025 ROHIL SONI · ALL RIGHTS RESERVED"
+  }
+}

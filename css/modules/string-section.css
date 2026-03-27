@@ -1,0 +1,61 @@
+/* STRING SECTION */
+.string-section {
+  position: relative;
+  padding: 5rem 0 4.5rem;
+}
+
+.cards-container {
+  position: relative;
+  z-index: 5;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  min-height: 660px;
+  --ring-progress: 0%;
+}
+
+.timeline-rail {
+  position: absolute;
+  top: 3.1rem;
+  left: 11%;
+  right: 11%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b28f67, #735130, #b28f67);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -1px 0 rgba(101,70,40,0.35);
+  cursor: pointer;
+}
+
+.timeline-ring {
+  position: absolute;
+  top: -16px;
+  left: var(--ring-progress);
+  transform: translateX(-50%);
+  width: 34px;
+  height: 34px;
+  border: 2px solid #6e4d2f;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #fdf6e7 0%, #d6bc9b 100%);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.85), inset -1px -1px 0 rgba(114,82,52,0.32), 0 8px 14px rgba(82,54,28,0.2);
+  transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.timeline-ring:active {
+  cursor: grabbing;
+}
+
+.cards-container.is-scrubbing .timeline-ring {
+  transition: none;
+}
+
+.timeline-ring::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #815837 0%, #5f4026 100%);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.2);
+}

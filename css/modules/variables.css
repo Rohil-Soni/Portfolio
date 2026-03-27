@@ -1,0 +1,15 @@
+:root {
+  --bg: #d8c7aa;
+  --bg2: #efe5d2;
+  --accent: #7b5538;
+  --accent2: #365f4d;
+  --accent3: #9d7d5a;
+  --gold: #b98a4c;
+  --string: #6f4f34;
+  --card-bg: linear-gradient(165deg, #f7efdf 0%, #dcc8aa 100%);
+  --card-border: #b89a75;
+  --text: #2d241a;
+  --text-dim: #5e4d3b;
+  --glow: 0 16px 30px rgba(66, 39, 18, 0.2);
+  --glow2: 0 10px 20px rgba(54, 95, 77, 0.22);
+}

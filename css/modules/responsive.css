@@ -1,0 +1,47 @@
+/* Responsive */
+@media (max-width: 768px) {
+  .cards-container {
+    padding: 0 1rem;
+    min-height: 740px;
+  }
+
+  .timeline-rail {
+    left: 8%;
+    right: 8%;
+    top: 2.8rem;
+  }
+
+  .card {
+    width: calc(100% - 1rem);
+    left: 50%;
+    top: 5.4rem;
+    padding: 1.3rem;
+    max-height: none;
+  }
+
+  .card-connector {
+    left: 14px;
+    top: -20px;
+  }
+
+  .card-connector::after {
+    width: 76px;
+  }
+
+  .projects-popup {
+    bottom: auto;
+    top: calc(100% + 1rem);
+  }
+
+  .card.is-active {
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+
+  .card.is-next {
+    transform: translateX(-49%) translateY(18px) scale(0.96);
+  }
+
+  .card.is-prev {
+    transform: translateX(-51%) translateY(18px) scale(0.95);
+  }
+}
