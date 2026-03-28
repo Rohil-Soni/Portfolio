@@ -9,6 +9,8 @@ export function initCardVisibility() {
   const cards = Array.from(container.querySelectorAll('.card'));
   if (cards.length === 0 || !rail || !ring) return;
 
+  const isMobileMode = window.matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)').matches;
+
   let activeIndex = 0;
   let lockUntil = 0;
   let sectionInView = false;
@@ -38,6 +40,33 @@ export function initCardVisibility() {
       navActiveTimeoutId = 0;
     }, NAV_ACTIVE_MS);
   };
+
+  if (isMobileMode) {
+    container.classList.add('cards-mobile');
+    cards.forEach((card) => {
+      card.classList.remove('is-next', 'is-prev', 'is-far');
+      card.classList.add('is-active');
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = Number(link.dataset.cardTarget);
+        if (Number.isNaN(target)) return;
+
+        event.preventDefault();
+        flashNavActive(target);
+
+        const targetCard = cards[target];
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    return;
+  }
 
   const setRingProgress = (index) => {
     const progress = maxIndex === 0 ? 0 : (index / maxIndex) * 100;

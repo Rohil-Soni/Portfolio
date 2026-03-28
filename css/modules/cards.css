@@ -311,3 +311,64 @@ body.perf-lite .card {
 .cards-container.is-scrubbing .card {
   transition: opacity 0.12s linear, filter 0.12s linear;
 }
+
+/* Mobile/touch usability mode: stacked cards + always visible projects */
+.cards-container.cards-mobile {
+  min-height: 0;
+  padding: 0 0.9rem;
+}
+
+.cards-container.cards-mobile .timeline-rail {
+  display: none;
+}
+
+.cards-container.cards-mobile .card {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  max-height: none;
+  margin: 0 0 1.25rem;
+  padding: 1.15rem;
+  overflow: visible;
+  transform: none;
+  opacity: 1;
+  filter: none;
+  pointer-events: auto;
+  cursor: auto;
+}
+
+.cards-container.cards-mobile .card:last-child {
+  margin-bottom: 0;
+}
+
+.cards-container.cards-mobile .card.is-active,
+.cards-container.cards-mobile .card.is-next,
+.cards-container.cards-mobile .card.is-prev,
+.cards-container.cards-mobile .card.is-far {
+  transform: none;
+  opacity: 1;
+  filter: none;
+  z-index: auto;
+  pointer-events: auto;
+}
+
+.cards-container.cards-mobile .card-connector {
+  display: none;
+}
+
+.cards-container.cards-mobile .card-projects-trigger {
+  display: block;
+  cursor: pointer;
+}
+
+.cards-container.cards-mobile .projects-popup {
+  position: static;
+  width: 100%;
+  margin-top: 0.7rem;
+  padding: 0.9rem;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  box-shadow: 0 12px 22px rgba(55,35,17,0.16) !important;
+}

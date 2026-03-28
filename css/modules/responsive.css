@@ -1,8 +1,12 @@
 /* Responsive */
 @media (max-width: 768px) {
+  .string-section {
+    padding: 3.2rem 0 2.4rem;
+  }
+
   .cards-container {
-    padding: 0 1rem;
-    min-height: 740px;
+    padding: 0 0.9rem;
+    min-height: 0;
   }
 
   .timeline-rail {
@@ -12,7 +16,7 @@
   }
 
   .card {
-    width: calc(100% - 1rem);
+    width: calc(100% - 0.4rem);
     left: 50%;
     top: 5.4rem;
     padding: 1.3rem;
@@ -31,6 +35,26 @@
   .projects-popup {
     bottom: auto;
     top: calc(100% + 1rem);
+  }
+
+  .cards-container.cards-mobile .card {
+    width: 100%;
+    left: auto;
+    top: auto;
+    margin-bottom: 1rem;
+  }
+
+  .cards-container.cards-mobile .project-item {
+    gap: 0.55rem;
+  }
+
+  .cards-container.cards-mobile .project-item-name {
+    font-size: 0.86rem;
+  }
+
+  .cards-container.cards-mobile .project-item-desc {
+    font-size: 0.74rem;
+    line-height: 1.45;
   }
 
   .card.is-active {
