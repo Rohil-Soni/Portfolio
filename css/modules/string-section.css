@@ -26,6 +26,32 @@
   cursor: pointer;
 }
 
+.timeline-rail::before {
+  content: 'Scroll to navigate';
+  position: absolute;
+  top: -24px;
+  left: 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: #5f4125;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.timeline-rail::after {
+  content: 'Drag to right to explore';
+  position: absolute;
+  top: -24px;
+  right: 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: #5f4125;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .timeline-ring {
   position: absolute;
   top: -16px;

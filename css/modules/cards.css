@@ -371,4 +371,12 @@ body.perf-lite .card {
   visibility: visible;
   transform: none;
   box-shadow: 0 12px 22px rgba(55,35,17,0.16) !important;
+  max-height: 280px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cards-container.cards-mobile .projects-popup::-webkit-scrollbar {
+  display: none;
 }
