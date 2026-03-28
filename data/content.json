@@ -8,154 +8,151 @@
     "suffix": "Game Creator"
   },
   "navLabels": [
-    "▸ AR / VR / MR",
-    "▸ WebGL / Three.js",
-    "▸ Unity / Unreal",
+    "▸ XR Development",
+    "▸ Web Development",
+    "▸ Game Development",
     "▸ Video Editing",
     "▸ Graphic Designing"
   ],
   "statsTargets": {
-    "projects": 42,
+    "projects": 9,
     "domains": 5,
-    "downloads": 500,
-    "downloadsSuffix": "K",
-    "years": 8
+    "downloads": 7,
+    "downloadsSuffix": "+",
+    "years": 2
   },
   "contactLinks": [
     {
       "label": "✉ EMAIL",
-      "href": "#"
+      "href": "mailto:wrohil19@gmail.com"
     },
     {
       "label": "⬡ GITHUB",
-      "href": "#"
+      "href": "https://github.com/Rohil-Soni"
     },
     {
       "label": "◈ LINKEDIN",
-      "href": "#"
+      "href": "https://www.linkedin.com/in/rohil-soni-258458306/"
     },
     {
-      "label": "▶ TWITTER",
-      "href": "#"
-    },
-    {
-      "label": "◉ ITCH.IO",
-      "href": "#"
+      "label": "▶ INSTAGRAM",
+      "href": "https://www.instagram.com/soni_rohil19?igsh=MWRrdmFqams0b2dlcQ=="
     }
   ],
   "cards": [
     {
       "domain": "Extended Reality",
       "title": "XR DEVELOPMENT",
-      "desc": "Crafting immersive experiences across AR, VR, and MR platforms. From spatial UI design to hand-tracking interactions - building the next layer of reality.",
+      "desc": "XR Developer with hands-on experience building production-grade AR and VR products across web and standalone platforms, from architecture to deployment.",
       "icon": "🥽",
       "accent": "#00f5ff",
       "skills": [
         "Unity XR",
-        "WebXR",
+        "OpenXR",
         "ARCore",
         "ARKit",
-        "Meta Quest",
-        "HoloLens",
-        "Spatial Audio"
+        "Meta SDK",
+        "MediaPipe",
+        "Quest 2 / Quest 3"
       ],
       "projects": [
         {
-          "name": "UrbanVerse AR",
-          "desc": "AR city planning tool letting architects visualize buildings in real space before construction.",
-          "status": "LIVE",
-          "icon": "🏙️",
-          "href": "#"
-        },
-        {
-          "name": "MindSpace VR",
-          "desc": "VR meditation and mental health platform with biofeedback integration for Quest 3.",
+          "name": "VR Estate",
+          "desc": "Built immersive VR property walkthroughs for standalone Meta Quest headsets using Unity with optimized scene performance.",
           "status": "SHIPPED",
-          "icon": "🧠",
+          "icon": "🏘️",
           "href": "#"
         },
         {
-          "name": "MolecuLens",
-          "desc": "HoloLens 2 app for med students to interact with 3D molecular structures in mixed reality.",
-          "status": "BETA",
-          "icon": "🔬",
+          "name": "XR Workshop Series",
+          "desc": "Conducted pre-Tachyon workshops teaching first-year students XR development from scratch in Unity.",
+          "status": "LIVE",
+          "icon": "🧑‍🏫",
+          "href": "#"
+        },
+        {
+          "name": "XR Team Mentorship",
+          "desc": "Mentored 7+ teams to deliver production-ready XR builds under the VR/AR/MR club development pipeline.",
+          "status": "MENTOR",
+          "icon": "🤝",
           "href": "#"
         }
       ]
     },
     {
-      "domain": "WebGL / Three.js",
-      "title": "WEBGL EXPERIENCES",
-      "desc": "Building real-time 3D web experiences with Three.js and WebGL. From interactive product viewers to cinematic environments optimized for performance.",
+      "domain": "Web Development",
+      "title": "WEB EXPERIENCES",
+      "desc": "Building interactive web products with JavaScript, TypeScript, Three.js, and Node.js with focus on user experience and production delivery.",
       "icon": "🌐",
       "accent": "#ff2d78",
       "skills": [
+        "JavaScript",
+        "TypeScript",
         "Three.js",
         "WebGL",
-        "GLSL",
-        "Postprocessing",
-        "R3F",
-        "GSAP"
+        "Node.js",
+        "Vite",
+        "Express"
       ],
       "projects": [
         {
-          "name": "NeonShowroom",
-          "desc": "Real-time 3D product configurator with PBR materials, HDR lighting, and smooth camera choreography.",
-          "status": "LIVE",
-          "icon": "🛒",
-          "href": "#"
-        },
-        {
-          "name": "Atlas 3D Dashboard",
-          "desc": "Interactive geo-visualization dashboard with animated 3D scenes and streaming telemetry overlays.",
+          "name": "The Eye Wear Project Try-On",
+          "desc": "Built a LensKart-style virtual eyewear try-on from scratch using Three.js, WebGL, and facial landmark tracking.",
           "status": "SHIPPED",
-          "icon": "📊",
+          "icon": "🕶️",
           "href": "#"
         },
         {
-          "name": "AudioVerse",
-          "desc": "Music visualizer driven by WebAudio and custom shaders with beat-reactive procedural geometry.",
-          "status": "OPEN SRC",
-          "icon": "🎵",
+          "name": "Marketing Agency Website",
+          "desc": "Developed a marketing website with call booking system and AI chatbot based support flow.",
+          "status": "LIVE",
+          "icon": "📞",
+          "href": "#"
+        },
+        {
+          "name": "XR Web Interaction Labs",
+          "desc": "Experimented with browser-based immersive interactions and optimized rendering behavior for real-time use.",
+          "status": "R&D",
+          "icon": "🧪",
           "href": "#"
         }
       ]
     },
     {
-      "domain": "Unity / Unreal",
-      "title": "UNITY & UNREAL",
-      "desc": "Developing gameplay systems, tools, and polished game loops across Unity and Unreal Engine with strong optimization and deployment workflows.",
+      "domain": "Game Development",
+      "title": "UNITY & UNREAL GAMES",
+      "desc": "Developing gameplay prototypes and interactive systems in Unity and Unreal, with emphasis on XR-ready mechanics and smooth performance.",
       "icon": "🎮",
       "accent": "#a855f7",
       "skills": [
         "Unity C#",
         "Unreal Blueprint",
-        "Unreal C++",
-        "Animation State",
-        "Addressables",
+        "C++",
+        "Gameplay Systems",
+        "Level Design",
         "Game UI",
         "Profiling"
       ],
       "projects": [
         {
-          "name": "Void Protocol",
-          "desc": "Unity co-op sci-fi shooter with networked combat systems and mission progression.",
-          "status": "STEAM",
-          "icon": "🚀",
+          "name": "Tachyon Game Jam Builds",
+          "desc": "Led and supported XR/game jam teams to ship playable prototypes under timeline pressure.",
+          "status": "SHIPPED",
+          "icon": "⚡",
           "href": "#"
         },
         {
-          "name": "Abyss Reign",
-          "desc": "Unreal action RPG prototype featuring boss AI behavior trees and cinematic encounters.",
-          "status": "LIVE",
-          "icon": "🌊",
+          "name": "Unity Mechanics Sandbox",
+          "desc": "Implemented reusable interaction and movement systems for rapid prototyping of game ideas.",
+          "status": "PROTO",
+          "icon": "🧩",
           "href": "#"
         },
         {
-          "name": "Builder Toolkit",
-          "desc": "Reusable Unity editor tools that cut level-building time with modular placement workflows.",
-          "status": "WEB",
-          "icon": "🌿",
+          "name": "Unreal VR Template Extensions",
+          "desc": "Extended Unreal VR template workflows while exploring interaction design and optimization patterns.",
+          "status": "R&D",
+          "icon": "🕹️",
           "href": "#"
         }
       ]
