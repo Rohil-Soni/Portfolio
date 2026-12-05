@@ -14,3 +14,11 @@
 - Deviations from the plan: none.
 - Open questions / follow-ups: no `npm run dev` until step 3 (use `python -m http.server 3000` meanwhile).
 - Verified by: grep showed no remaining references; page loads from a static server and looks unchanged.
+
+
+### [Phase 0 / Step 3] Vite + TypeScript setup: done
+- What changed: added devDependencies `vite` (8.4.1) and `typescript` (7.0.2), Node node-v26.13.1; scripts `dev`, `build`, `preview`, `typecheck`; new `tsconfig.json` (strict), `vite.config.ts` (`base: '/'`), `src/vite-env.d.ts`, `public/CNAME`.
+- Decisions locked in: `base: '/'` (custom domain at root). `build` = `tsc --noEmit && vite build`. Root `index.html` stays the entry.
+- Deviations from the plan: `CNAME` was copied to `public/`, not moved. The root copy stays until step 5, because Pages still deploys from the repo root and needs it there.
+- Open questions / follow-ups: delete root `CNAME` in step 5 after switching Pages to GitHub Actions.
+- Verified by: `npm run typecheck` and `npm run build` pass with zero errors; `dist/CNAME` contains `rohilworks.online`; `npm run dev` and `npm run preview` look identical to the old site.
