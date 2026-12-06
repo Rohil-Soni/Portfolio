@@ -1,29 +1,29 @@
 interface NavigatorWithHints extends Navigator {
-  connection?: {saveData?: boolean};
+  connection?: { saveData?: boolean };
   deviceMemory?: number;
 }
 
 export interface PerformanceMode {
-  perfLite: Boolean;
-  reduceMotion: Boolean;
+  perfLite: boolean;
+  reducedMotion: boolean;
 }
 
-export function initPreformanceMode(): PerformanceMode {
+export function initPerformanceMode(): PerformanceMode {
   const nav = navigator as NavigatorWithHints;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saveDate = nav.connection?.saveData ?? false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = nav.connection?.saveData === true;
   const weakCpu = typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 4;
   const lowMemory = typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 4;
 
-  const perfLite = reduceMotion || saveDate || weakCpu || lowMemory;
+  const perfLite = reducedMotion || saveData || weakCpu || lowMemory;
 
-  if(perfLite) {
-    document.body.classList.add('pref-lite');  
+  if (perfLite) {
+    document.body.classList.add('perf-lite');
   }
 
-  if(reduceMotion) {
-    document.body.classList.add('reduce-motion');
+  if (reducedMotion) {
+    document.body.classList.add('reduced-motion');
   }
-  ``
-  return { perfLite, reduceMotion };
+
+  return { perfLite, reducedMotion };
 }

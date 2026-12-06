@@ -12,25 +12,25 @@ import './css/modules/contact-footer.css';
 import './css/modules/effects.css';
 import './css/modules/responsive.css';
 
-import {initPreformanceMode} from './modules/performance';
-import {initCursor} from './modules/cursor';
-import {initParticles} from './modules/particles';
-import {initCardVisibility} from './modules/cards';
-import {initStatsCounter} from './modules/stats';
-import {initHeroParallax} from './modules/parallax';
+import { initPerformanceMode } from './modules/performance';
+import { initCursor } from './modules/cursor';
+import { initParticles } from './modules/particles';
+import { initCardVisibility, initCardHoverGlow } from './modules/cards';
+import { initStatsCounter } from './modules/stats';
+import { initHeroParallax } from './modules/parallax';
 
 async function initPortfolioApp(): Promise<void> {
-  const { perfLite } = initPreformanceMode();
+  const { perfLite } = initPerformanceMode();
 
   initCursor();
   initParticles();
   initCardVisibility();
+  initCardHoverGlow();
   initStatsCounter();
-  initHeroParallax();
 
   if (!perfLite) {
     initHeroParallax();
-  }  
+  }
 }
 
 void initPortfolioApp();
