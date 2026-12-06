@@ -1,4 +1,4 @@
-export function initParticles() {
+export function initParticles(): void {
   const particlesContainer = document.getElementById('particles');
   if (!particlesContainer) return;
 

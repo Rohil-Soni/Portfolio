@@ -1,5 +1,5 @@
-export function initHeroParallax() {
-  const grid = document.querySelector('.hero-grid');
+export function initHeroParallax(): void {
+  const grid = document.querySelector<HTMLElement>('.hero-grid');
   if (!grid) return;
 
   let ticking = false;

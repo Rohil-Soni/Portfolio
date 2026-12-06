@@ -1,12 +1,12 @@
-export function initCardVisibility() {
+export function initCardVisibility(): void {
   const container = document.getElementById('cardsContainer');
   const section = document.getElementById('stringSection');
   if (!container || !section) return;
 
-  const rail = container.querySelector('.timeline-rail');
-  const ring = container.querySelector('.timeline-ring');
+  const rail = container.querySelector<HTMLElement>('.timeline-rail');
+  const ring = container.querySelector<HTMLElement>('.timeline-ring');
 
-  const cards = Array.from(container.querySelectorAll('.card'));
+  const cards = Array.from(container.querySelectorAll<HTMLElement>('.card'));
   if (cards.length === 0 || !rail || !ring) return;
 
   const isMobileMode = window.matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)').matches;
@@ -18,7 +18,7 @@ export function initCardVisibility() {
   let isScrubbing = false;
   let isWheelLocked = false;
   const maxIndex = cards.length - 1;
-  const navLinks = Array.from(document.querySelectorAll('.badge-nav[data-card-target]'));
+  const navLinks = Array.from(document.querySelectorAll<HTMLElement>('.badge-nav[data-card-target]'));
   let navActiveTimeoutId = 0;
   const NAV_ACTIVE_MS = 1600;
 
@@ -26,7 +26,7 @@ export function initCardVisibility() {
     navLinks.forEach((link) => link.classList.remove('is-current'));
   };
 
-  const flashNavActive = (index) => {
+  const flashNavActive = (index: number) => {
     clearNavActive();
     const activeLink = navLinks.find((link) => Number(link.dataset.cardTarget) === index);
     if (!activeLink) return;
@@ -68,7 +68,7 @@ export function initCardVisibility() {
     return;
   }
 
-  const setRingProgress = (index) => {
+  const setRingProgress = (index: number) => {
     const progress = maxIndex === 0 ? 0 : (index / maxIndex) * 100;
     container.style.setProperty('--ring-progress', `${progress}%`);
   };
@@ -94,7 +94,7 @@ export function initCardVisibility() {
     window.scrollTo({ top: targetY, behavior: 'auto' });
   };
 
-  const paintCards = (index) => {
+  const paintCards = (index: number) => {
     cards.forEach((card, i) => {
       card.classList.remove('is-active', 'is-next', 'is-prev', 'is-far');
       if (i === index) {
@@ -110,7 +110,7 @@ export function initCardVisibility() {
     setRingProgress(index);
   };
 
-  const indexFromClientX = (clientX) => {
+  const indexFromClientX = (clientX: number) => {
     const rect = rail.getBoundingClientRect();
     if (rect.width <= 0) return activeIndex;
 
@@ -118,7 +118,7 @@ export function initCardVisibility() {
     return Math.round(ratio * maxIndex);
   };
 
-  const navigate = (direction) => {
+  const navigate = (direction: number ) => {
     const now = Date.now();
     if (now < lockUntil) return false;
 
@@ -199,7 +199,7 @@ export function initCardVisibility() {
     navigate(delta > 0 ? 1 : -1);
   });
 
-  const setIndexFromPointer = (clientX) => {
+  const setIndexFromPointer = (clientX: number) => {
     const nextIndex = indexFromClientX(clientX);
     if (nextIndex !== activeIndex) {
       activeIndex = nextIndex;
@@ -268,8 +268,8 @@ export function initCardVisibility() {
   paintCards(activeIndex);
 }
 
-export function initCardHoverGlow() {
-  const cards = document.querySelectorAll('.card');
+export function initCardHoverGlow(): void {
+  const cards = document.querySelectorAll<HTMLElement>('.card');
   const supportsPrecisePointer = window.matchMedia('(pointer:fine)').matches;
   if (cards.length === 0 || !supportsPrecisePointer) return;
 

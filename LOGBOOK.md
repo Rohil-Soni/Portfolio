@@ -22,3 +22,11 @@
 - Deviations from the plan: `CNAME` was copied to `public/`, not moved. The root copy stays until step 5, because Pages still deploys from the repo root and needs it there.
 - Open questions / follow-ups: delete root `CNAME` in step 5 after switching Pages to GitHub Actions.
 - Verified by: `npm run typecheck` and `npm run build` pass with zero errors; `dist/CNAME` contains `rohilworks.online`; `npm run dev` and `npm run preview` look identical to the old site.
+
+
+### [Phase 0 / Step 4] Convert js/ to src/ TypeScript, bundle CSS: done
+- What changed: `js/` moved to `src/` and renamed to `.ts`; types added (`PerformanceMode` return type, `NavigatorWithHints`, `HTMLElement` generics on queries, typed callbacks); `css/modules` moved to `src/css/modules`; `css/styles.css` deleted; `src/main.ts` imports the 13 CSS files in the original order; `index.html` now loads `/src/main.ts` and no longer links `css/styles.css`.
+- Decisions locked in: CSS import order in `src/main.ts` is the cascade order, so don't reorder it. Imports have no file extension.
+- Deviations from the plan: none.
+- Open questions / follow-ups: `src/modules/cards.ts` still hijacks the wheel (non-passive listener); Phase 2 removes it. Do NOT trigger a Netlify deploy until Step 5 sets the build command and publish dir.
+- Verified by: `npm run typecheck` and `npm run build` pass with zero errors; dev and preview behave like the old site.

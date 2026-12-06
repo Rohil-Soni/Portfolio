@@ -1,4 +1,4 @@
-function animateCounter(el, target, suffix = '') {
+export function animateCounter(el: HTMLElement, target: number, suffix = ''): void {
   let current = 0;
   const step = target / 60;
 
@@ -12,7 +12,7 @@ function animateCounter(el, target, suffix = '') {
   }, 20);
 }
 
-export function initStatsCounter() {
+export function initStatsCounter(): void {
   const statsSection = document.querySelector('.stats-section');
   if (!statsSection) return;
 
@@ -20,7 +20,7 @@ export function initStatsCounter() {
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const nums = entry.target.querySelectorAll('[data-target]');
+          const nums = entry.target.querySelectorAll<HTMLElement>('[data-target]');
           nums.forEach((num) => {
             const target = Number(num.dataset.target);
             const suffix = num.dataset.suffix || '';

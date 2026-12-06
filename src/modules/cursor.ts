@@ -1,4 +1,4 @@
-export function initCursor() {
+export function initCursor(): void {
   const supportsPrecisePointer = window.matchMedia('(pointer:fine)').matches;
   if (!supportsPrecisePointer || document.body.classList.contains('perf-lite')) {
     return;
