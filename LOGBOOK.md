@@ -38,3 +38,11 @@
 - Deviations from the plan: GitHub Actions deploy workflow replaced by Netlify config because Pages is not in use (Pages source set to GitHub Actions, no workflow, no custom domain). Step 3 and Step 4 notes about "Pages deploys from the repo root" are outdated for the same reason. Step 4's first commit had behaviour bugs (class names `pref-lite`/`reduce-motion`, dropped `initCardHoverGlow`, double parallax) that were fixed in a follow-up commit before merge, so "Deviations: none" there is not accurate.
 - Open questions / follow-ups: whether to turn on continuous builds or deploy previews later; whether to remove `public/CNAME` as unneeded on Netlify (kept for now to honour the locked convention).
 - Verified by: local `npm ci && npm run build` succeeds; `dist/index.html` references `/assets/*`; manual Netlify deploy serves the built site on rohilworks.online.
+
+
+### [Phase 0 / Step 6] Write a real README: done
+- What changed: replaced the empty `README.md` with project overview, run and build instructions, structure, deploy and workflow notes, and roadmap.
+- Decisions locked in: README documents Netlify manual deploys and the issue → branch → PR workflow. Roadmap lines are plans, not commitments.
+- Deviations from the plan: none.
+- Open questions / follow-ups: README roadmap must be updated at the end of each phase. Phase 0 is complete once the deploy check passes.
+- Verified by: a fresh clone followed `npm ci` and `npm run dev` from the README alone.
