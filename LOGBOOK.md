@@ -30,3 +30,11 @@
 - Deviations from the plan: none.
 - Open questions / follow-ups: `src/modules/cards.ts` still hijacks the wheel (non-passive listener); Phase 2 removes it. Do NOT trigger a Netlify deploy until Step 5 sets the build command and publish dir.
 - Verified by: `npm run typecheck` and `npm run build` pass with zero errors; dev and preview behave like the old site.
+
+
+### [Phase 0 / Step 5] Configure Netlify build via netlify.toml: done
+- What changed: added `netlify.toml` (build `npm run build`, publish `dist`, `NODE_VERSION=22`); removed root `CNAME`.
+- Decisions locked in: hosting is Netlify with manual deploys (builds stopped in the dashboard), not GitHub Pages. Build config lives in `netlify.toml`, not the dashboard. `public/CNAME` stays so `dist/CNAME` exists.
+- Deviations from the plan: GitHub Actions deploy workflow replaced by Netlify config because Pages is not in use (Pages source set to GitHub Actions, no workflow, no custom domain). Step 3 and Step 4 notes about "Pages deploys from the repo root" are outdated for the same reason. Step 4's first commit had behaviour bugs (class names `pref-lite`/`reduce-motion`, dropped `initCardHoverGlow`, double parallax) that were fixed in a follow-up commit before merge, so "Deviations: none" there is not accurate.
+- Open questions / follow-ups: whether to turn on continuous builds or deploy previews later; whether to remove `public/CNAME` as unneeded on Netlify (kept for now to honour the locked convention).
+- Verified by: local `npm ci && npm run build` succeeds; `dist/index.html` references `/assets/*`; manual Netlify deploy serves the built site on rohilworks.online.
