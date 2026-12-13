@@ -1,84 +1,96 @@
 import { projects, type Project } from '../data/projects';
 
+const STATUS_LABEL: Record<Project['status'], string> = {
+  shipped: 'Shipped',
+  live: 'Live',
+  prototype: 'Prototype',
+  research: 'Research',
+};
+
 function el<K extends keyof HTMLElementTagNameMap>(
-    tag:K,
-    className?: string,
-    text?: string,
+  tag: K,
+  className?: string,
+  text?: string,
 ): HTMLElementTagNameMap[K] {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
 }
 
-function list(items: string[], className: string): HTMLUListElement {
-    const ul = el('ul',  className);
-    for (const item of items) ul.append(el('li', undefined, item));
-    return ul;
+function buildList(items: string[], className: string): HTMLUListElement {
+  const ul = el('ul', className);
+  for (const item of items) {
+    ul.appendChild(el('li', `${className}-item`, item));
+  }
+  return ul;
 }
 
-function link(label: string, href: string): HTMLAnchorElement {
-    const a = el('a', 'project__link', label);
-    a.href = href;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    return a;
+function buildLink(label: string, href: string): HTMLAnchorElement {
+  const a = el('a', 'project__link', label);
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
 }
 
-function buildSection(p: Project): HTMLElement {
-    const section = el('section', 'project');
-    section.id = p.slug;
-    const titleId = '${p.slug}-title';
-    section.setAttribute('aria-labelledby', titleId);
+function buildSection(project: Project): HTMLElement {
+  const section = el('section', 'project');
+  section.id = project.slug;
+  section.setAttribute('aria-labelledby', `${project.slug}-title`);
 
-    const header= el('header', 'project__header');
-    const title = el('h2', 'project__title', p.name);
-    title.id = titleId;
-    header.append (title, el('span', 'project_status', p.status));
-    if (p.tagline) header.append(el('p', 'project__tagline', p.tagline));
-    section.append(header);
+  const header = el('header', 'project__header');
+  const title = el('h2', 'project__title', project.name);
+  title.id = `${project.slug}-title`;
+  header.appendChild(title);
+  header.appendChild(el('span', 'project__status', STATUS_LABEL[project.status]));
+  if (project.tagline) header.appendChild(el('p', 'project__tagline', project.tagline));
+  section.appendChild(header);
 
-    for (const para of p.overview) section.append(el('p', 'project__overview', para));
+  for (const paragraph of project.overview) {
+    section.appendChild(el('p', 'project__overview', paragraph));
+  }
+  if (project.role) section.appendChild(el('p', 'project__role', `Role: ${project.role}`));
+  if (project.stack.length) section.appendChild(buildList(project.stack, 'project__stack'));
+  if (project.highlights.length) {
+    section.appendChild(buildList(project.highlights, 'project__highlights'));
+  }
+  if (project.tags.length) section.appendChild(buildList(project.tags, 'project__tags'));
 
-    if (p.role) {
-        const role = el('p', 'project__role');
-        role.append(el('strong', undefined, 'Role: '), document.createTextNode(p.role));
-        section.append(role);
-    }
-    if (p.stack.length) section.append(list(p.stack, 'project__stack'));
-    if (p.highlights.length) section.append(list(p.highlights, 'project__highlights'));
-    if (p.tags.length) section.append(list(p.tags, 'project__tags'));
+  const links = el('p', 'project__links');
+  links.appendChild(buildLink('Repository', project.links.repo));
+  if (project.links.live) links.appendChild(buildLink('Live site', project.links.live));
+  if (project.links.demo) links.appendChild(buildLink('Demo', project.links.demo));
+  section.appendChild(links);
 
-    const links = el('p', 'project__links');
-    links.append(link('Repository', p.links.repo));
-    if (p.links.live) links.append(link('Live site', p.links.live));
-    if (p.links.demo) links.append(link('Demo', p.links.demo));
-    section.append(links);
-
-    return section;
+  return section;
 }
 
 function buildIndex(published: Project[]): HTMLElement {
-    const nav = el('nav', 'projects__index');
-    nav.setAttribute('aria-label', 'Project index');
-    const ul = el('ul', 'projects__index-list');
-    for (const p of published) {
-        const li = el('li');
-        const a = el('a', 'projects__index-link', p.name);
-        a.href = '#${p.slug}';
-        li.append(a);
-        ul.append(li);
-    }
-    nav.append(ul);
-    return nav;
+  const nav = el('nav', 'project-index');
+  nav.setAttribute('aria-label', 'Projects');
+  nav.appendChild(el('h2', 'project-index__title', 'Projects'));
+  const ul = el('ul', 'project-index__list');
+  for (const project of published) {
+    const li = el('li', 'project-index__item');
+    const a = el('a', 'project-index__link', project.name);
+    a.href = `#${project.slug}`;
+    li.appendChild(a);
+    ul.appendChild(li);
+  }
+  nav.appendChild(ul);
+  return nav;
 }
 
 export function initProjects(): void {
-    const container = document.querySelector<HTMLElement>('projects');
-    if (!container) return;
+  const mount = document.getElementById('projects');
+  if (!mount) return;
 
-    const published = projects.filter((p) => !p.draft);
-    if (published.length === 0) return;
+  const published = projects.filter((project) => !project.draft);
+  if (published.length === 0) return;
 
-    container.replaceChildren(buildIndex(published), ...published.map(buildSection));
+  mount.appendChild(buildIndex(published));
+  for (const project of published) {
+    mount.appendChild(buildSection(project));
+  }
 }
