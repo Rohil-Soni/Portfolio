@@ -47,9 +47,3 @@
 - Open questions / follow-ups: README roadmap must be updated at the end of each phase. Phase 0 is complete once the deploy check passes.
 - Verified by: a fresh clone followed `npm ci` and `npm run dev` from the README alone.
 
-### [Phase 1 / Step 1] Typed project data model: done
-- What changed: added `src/data/projects.ts` (`Project` type, 18 entries, all `draft: true`); deleted `data/content.json`.
-- Decisions locked in: slugs are kebab-case of the repo names (e.g. `3d-car-racer`, `f1-car`) and are the section ids from now on. `links.repo` is the full GitHub URL. Draft `status` is a placeholder (`prototype`). Slugs starting with a digit need `getElementById` or `CSS.escape`, not a `#` selector. PRs are merged manually by Rohil.
-- Deviations from the plan: none.
-- Open questions / follow-ups: `name` is the raw repo name; prettify when each project is written up. `structure.md` was not attached; update it if it mentions `data/content.json`.
-- Verified by: `npm run typecheck` and `npm run build` pass; `grep -c "draft: true" src/data/projects.ts` returns 18; site unchanged in dev.
