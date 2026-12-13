@@ -18,6 +18,7 @@ import { initParticles } from './modules/particles';
 import { initCardVisibility, initCardHoverGlow } from './modules/cards';
 import { initStatsCounter } from './modules/stats';
 import { initHeroParallax } from './modules/parallax';
+import { initProjects } from './modules/projects';
 
 async function initPortfolioApp(): Promise<void> {
   const { perfLite } = initPerformanceMode();
@@ -27,6 +28,7 @@ async function initPortfolioApp(): Promise<void> {
   initCardVisibility();
   initCardHoverGlow();
   initStatsCounter();
+  initProjects();
 
   if (!perfLite) {
     initHeroParallax();
