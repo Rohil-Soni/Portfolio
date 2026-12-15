@@ -47,3 +47,10 @@
 - Open questions / follow-ups: README roadmap must be updated at the end of each phase. Phase 0 is complete once the deploy check passes.
 - Verified by: a fresh clone followed `npm ci` and `npm run dev` from the README alone.
 
+
+### [Phase 1 / Step 3] projects.css styles for index and project sections: done
+- What changed: added `src/css/modules/projects.css` (project index pills, project card, status badge, stack/tag pills, highlights list, link buttons; mobile-first with breakpoints at 48em and 64em); imported in `src/main.ts` after `effects.css` and before `responsive.css`.
+- Decisions locked in: all colours come from `variables.css` variables (no hard-coded colours) so dark mode is a variable swap in Phase 2; `#projects:empty` is hidden so the site is unchanged while every project is a draft; class names are `project`, `project__*`, `project-index`, `project-index__*`; `projects.css` must stay before `responsive.css`.
+- Deviations from the plan: none.
+- Open questions / follow-ups: section visuals are intentionally plain until Phase 3 (Figma UI and animation); old card CSS removed in Step 4.
+- Verified by: `npm run typecheck` and `npm run build` pass; `grep` finds no hex/rgb/hsl colours in `projects.css`; import order checked in `main.ts`; temporarily published project checked at 375, 768 and 1280 px with no horizontal scroll (reverted); site unchanged with all drafts.
