@@ -1,0 +1,191 @@
+/* Projects: index + one section per published project.
+   Colours come only from variables.css so dark mode is a variable swap. */
+
+#projects {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 4rem 1rem;
+}
+
+/*Nothing renders while every project is a draft */
+#projhects:empty {
+    display: none;
+}
+
+/* -------- Index -------- */
+.project-index {
+    margin-bottom: 2.5rem;
+}
+
+.project-index__title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.project-index__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.project-index__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  color: var(--text);
+  background: var(--bg2);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+/* ---------- Section card ---------- */
+.project {
+  scroll-margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  box-shadow: var(--glow);
+  color: var(--text);
+}
+
+.project__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.project__title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.project__status {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  border: 1px solid var(--accent2);
+  border-radius: 999px;
+}
+
+.project__tagline {
+  flex-basis: 100%;
+  color: var(--text-dim);
+  font-size: 1.05rem;
+}
+
+.project__overview {
+  margin-bottom: 0.9rem;
+  line-height: 1.7;
+  max-width: 65ch;
+}
+
+.project__role {
+  margin-bottom: 1rem;
+  color: var(--text-dim);
+}
+
+.project__stack,
+.project__tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.project__stack-item,
+.project__tags-item {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--bg2);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+}
+
+.project__tags-item {
+  color: var(--text-dim);
+}
+
+.project__highlights {
+  margin: 0 0 1.25rem 1.25rem;
+  line-height: 1.6;
+}
+
+.project__highlights-item {
+  margin-bottom: 0.4rem;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  color: var(--bg2);
+  background: var(--accent);
+  border-radius: 0.6rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.project-index__link:hover,
+.project__link:hover {
+  background: var(--accent2);
+  color: var(--bg2);
+}
+
+.project-index__link:focus-visible,
+.project__link:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 48em) {
+  #projects {
+    padding: 6rem 2rem;
+  }
+
+  .project {
+    padding: 2.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .project__tagline {
+    flex-basis: auto;
+  }
+}
+
+@media (min-width: 64em) {
+  .project {
+    padding: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-index__link,
+  .project__link {
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
