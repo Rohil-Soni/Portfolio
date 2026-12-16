@@ -16,7 +16,7 @@ npm run dev       # dev server with hot reload
 ## Scripts
 
 | Command | What it does |
-|---|---|
+| --- | --- |
 | `npm run dev` | Start the Vite dev server |
 | `npm run typecheck` | Type-check `src/` with `tsc --noEmit` |
 | `npm run build` | Type-check, then bundle into `dist/` |
@@ -29,7 +29,7 @@ index.html            entry page (loads /src/main.ts)
 src/main.ts           entry point: imports CSS, starts each module
 src/modules/          one TypeScript module per feature
   performance.ts      detects weak devices / reduced motion, adds `perf-lite` to <body>
-  cursor.ts  particles.ts  cards.ts  stats.ts  parallax.ts
+  cursor.ts  particles.ts  projects.ts  stats.ts  parallax.ts
 src/css/modules/      CSS files, imported in order from main.ts (order = cascade)
 public/CNAME          copied as-is into dist/
 src/data/projects.ts  typed project data (18 projects; draft: true hides one)Resume/               resume files

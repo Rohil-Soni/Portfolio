@@ -32,17 +32,6 @@ body.has-custom-cursor .cursor-ring {
   display: block;
 }
 
-body.card-hover .cursor {
-  background: #365f4d;
-  box-shadow: 0 0 0 2px rgba(248,240,226,0.75), 0 4px 12px rgba(25,58,44,0.32);
-}
-
-body.card-hover .cursor-ring {
-  border-color: rgba(54,95,77,0.58);
-  width: 60px;
-  height: 60px;
-}
-
 body.perf-lite .cursor,
 body.perf-lite .cursor-ring {
   display: none !important;

@@ -1,354 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XR · Web · Game Developer Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&display=swap" rel="stylesheet">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XR · Web · Game Developer Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="scanlines"></div>
 
-<!-- Custom Cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<div class="scanlines"></div>
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
 
-<!-- Particles -->
-<div class="particles" id="particles"></div>
-
-<!-- HERO -->
-<section class="hero" id="homeSection">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-tag">// Available for hire · Open to collaboration</div>
-    <h1 class="hero-name">Rohil Soni</h1>
-    <p class="hero-sub">XR Developer · <span>Web Engineer</span> · Game Creator</p>
-    <nav class="hero-badges" aria-label="Primary navigation">
-      <a class="badge badge-nav" href="#stringSection" data-card-target="0">▸ XR Development</a>
-      <a class="badge badge-nav" href="#stringSection" data-card-target="1">▸ Web Development</a>
-      <a class="badge badge-nav" href="#stringSection" data-card-target="2">▸ Game Development</a>
-      <a class="badge badge-nav" href="#stringSection" data-card-target="3">▸ Video Editing</a>
-      <a class="badge badge-nav" href="#stringSection" data-card-target="4">▸ Graphic Designing</a>
-    </nav>
-  </div>
-  <div class="scroll-hint">
-    <div class="scroll-arrow"></div>
-    <span>SCROLL TO EXPLORE</span>
-  </div>
-</section>
-
-<!-- STRING + CARDS -->
-<section class="string-section" id="stringSection">
-  <div class="section-header">
-    <h2>DOMAINS &amp; EXPERTISE</h2>
-    <p>// Scroll to navigate · Drag to right to explore</p>
-  </div>
-
-  <div class="cards-container" id="cardsContainer">
-    <div class="timeline-rail" aria-hidden="true">
-      <div class="timeline-ring"></div>
-    </div>
-
-    <!-- CARD 1: XR / Extended Reality -->
-    <div class="card" style="--accent-color: #00f5ff;" data-index="0">
-      <div class="card-connector"></div>
-      <span class="card-number">01</span>
-      <span class="card-icon">🥽</span>
-      <div class="card-domain">Extended Reality</div>
-      <h3 class="card-title">XR DEVELOPMENT</h3>
-      <p class="card-desc">XR developer focused on immersive interaction experiences across AR and VR, from prototype to playable feature.</p>
-      <div class="card-skills">
-        <span class="skill-tag">Unity XR</span>
-        <span class="skill-tag">OpenXR</span>
-        <span class="skill-tag">ARCore</span>
-        <span class="skill-tag">ARKit</span>
-        <span class="skill-tag">Meta SDK</span>
-        <span class="skill-tag">MediaPipe</span>
-        <span class="skill-tag">Quest 2 / Quest 3</span>
+    <!-- HERO -->
+    <section class="hero" id="homeSection">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="hero-tag">
+          // Available for hire · Open to collaboration
+        </div>
+        <h1 class="hero-name">Rohil Soni</h1>
+        <p class="hero-sub">
+          XR Developer · <span>Web Engineer</span> · Game Creator
+        </p>
+        <nav class="hero-badges" aria-label="Primary navigation">
+          <a class="badge" href="#projects">▸ View projects</a>
+        </nav>
       </div>
-      <div class="card-projects-trigger">
-        <div class="trigger-dot"></div>
-        HOVER TO SEE PROJECTS
-        <div class="projects-popup">
-          <h4>// XR PROJECTS</h4>
-          <div class="project-item">
-            <div class="project-item-icon">🕶️</div>
-            <div class="project-item-info">
-              <div class="project-item-name">The Eyewear Project Try-On Feature</div>
-              <div class="project-item-desc">Built a real-time virtual eyewear try-on feature with face tracking and live model alignment.</div>
-            </div>
-            <span class="project-item-status">SHIPPED</span>
-          </div>
-          <div class="project-item">
-            <div class="project-item-icon">🧩</div>
-            <div class="project-item-info">
-              <div class="project-item-name">AR Escape Room</div>
-              <div class="project-item-desc">Created an AR puzzle-based escape room experience with marker and object driven interactions.</div>
-            </div>
-            <span class="project-item-status">LIVE</span>
-          </div>
-          <div class="project-item">
-            <div class="project-item-icon">👻</div>
-            <div class="project-item-info">
-              <div class="project-item-name">VR Escape Room / Haunted House</div>
-              <div class="project-item-desc">Designed a horror-themed VR escape flow with interactive clues, atmosphere effects, and progression triggers.</div>
-            </div>
-            <span class="project-item-status">DEMO</span>
-          </div>
+      <div class="scroll-hint">
+        <div class="scroll-arrow"></div>
+        <span>SCROLL TO EXPLORE</span>
+      </div>
+    </section>
+
+    <div id="projects"></div>
+
+    <!-- STATS -->
+    <section class="stats-section" id="statsSection">
+      <div class="section-header">
+        <h2>BY THE NUMBERS</h2>
+        <p>// a record of shipped work</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-num" data-target="9">0</span>
+          <span class="stat-label">Projects Shipped</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" data-target="5">0</span>
+          <span class="stat-label">Domains Mastered</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" data-target="7" data-suffix="+">0</span>
+          <span class="stat-label">App Downloads</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" data-target="2">0</span>
+          <span class="stat-label">Years Building</span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- CARD 2: Web Development -->
-    <div class="card" style="--accent-color: #ff2d78;" data-index="1">
-      <div class="card-connector"></div>
-      <span class="card-number">02</span>
-      <span class="card-icon">🌐</span>
-      <div class="card-domain">Web Development</div>
-      <h3 class="card-title">WEB EXPERIENCES</h3>
-      <p class="card-desc">Web development work focused on practical products, clean UX, and full-stack delivery from frontend to deployment.</p>
-      <div class="card-skills">
-        <span class="skill-tag">JavaScript</span>
-        <span class="skill-tag">TypeScript</span>
-        <span class="skill-tag">Three.js</span>
-        <span class="skill-tag">WebGL</span>
-        <span class="skill-tag">Node.js</span>
-        <span class="skill-tag">Vite</span>
-        <span class="skill-tag">Express</span>
+    <!-- CONTACT -->
+    <section class="contact-section" id="contactSection">
+      <div class="section-header">
+        <h2>OPEN SIGNAL</h2>
+        <p>// ready to build the future together</p>
       </div>
-      <div class="card-projects-trigger" style="--accent-color: #ff2d78;">
-        <div class="trigger-dot" style="background: #ff2d78;"></div>
-        HOVER TO SEE PROJECTS
-        <div class="projects-popup" style="border-color: #ff2d78; box-shadow: 0 -20px 60px rgba(0,0,0,0.8), 0 0 30px rgba(255,45,120,0.1);">
-          <h4 style="color: #ff2d78;">// WEB PROJECTS</h4>
-          <div class="project-item">
-            <div class="project-item-icon">🛒</div>
-            <div class="project-item-info">
-              <div class="project-item-name">E-Commerce Website</div>
-              <div class="project-item-desc">Built an e-commerce site with checkout flow and payment gateway integration.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(255,45,120,0.1); color: #ff2d78;">SHIPPED</span>
-          </div>
-          <div class="project-item">
-            <div class="project-item-icon">📞</div>
-            <div class="project-item-info">
-              <div class="project-item-name">Marketing Agency Website</div>
-              <div class="project-item-desc">Developed a marketing website with call booking system and AI chatbot based support flow.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(255,45,120,0.1); color: #ff2d78;">LIVE</span>
-          </div>
-          <div class="project-item">
-            <div class="project-item-icon">👨‍💻</div>
-            <div class="project-item-info">
-              <div class="project-item-name">Portfolio Website</div>
-              <div class="project-item-desc">Designed and built my personal portfolio website to showcase projects, skills, and experience.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(255,45,120,0.1); color: #ff2d78;">R&amp;D</span>
-          </div>
-        </div>
+      <div class="contact-links">
+        <a href="mailto:wrohil19@gmail.com" class="contact-link">✉ EMAIL</a>
+        <a
+          href="https://github.com/Rohil-Soni"
+          class="contact-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          >⬡ GITHUB</a
+        >
+        <a
+          href="https://www.linkedin.com/in/rohil-soni-258458306/"
+          class="contact-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          >◈ LINKEDIN</a
+        >
+        <a
+          href="https://www.instagram.com/soni_rohil19?igsh=MWRrdmFqams0b2dlcQ=="
+          class="contact-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          >▶ INSTAGRAM</a
+        >
       </div>
-    </div>
+    </section>
 
-    <!-- CARD 3: Game Development -->
-    <div class="card" style="--accent-color: #a855f7;" data-index="2">
-      <div class="card-connector"></div>
-      <span class="card-number">03</span>
-      <span class="card-icon">🎮</span>
-      <div class="card-domain">Game Development</div>
-      <h3 class="card-title">UNITY &amp; UNREAL GAMES</h3>
-      <p class="card-desc">Game development projects with Unity and Unreal focused on gameplay loops, mechanics testing, and interactive world building.</p>
-      <div class="card-skills">
-        <span class="skill-tag">Unity C#</span>
-        <span class="skill-tag">Unreal Blueprint</span>
-        <span class="skill-tag">C++</span>
-        <span class="skill-tag">Gameplay Systems</span>
-        <span class="skill-tag">Level Design</span>
-        <span class="skill-tag">Game UI</span>
-        <span class="skill-tag">Profiling</span>
-      </div>
-      <div class="card-projects-trigger" style="--accent-color: #a855f7;">
-        <div class="trigger-dot" style="background: #a855f7;"></div>
-        HOVER TO SEE PROJECTS
-        <div class="projects-popup" style="border-color: #a855f7; box-shadow: 0 -20px 60px rgba(0,0,0,0.8), 0 0 30px rgba(168,85,247,0.1);">
-          <h4 style="color: #a855f7;">// GAME PROJECTS</h4>
-          <div class="project-item">
-            <div class="project-item-icon">👻</div>
-            <div class="project-item-info">
-              <div class="project-item-name">VR Haunted House</div>
-              <div class="project-item-desc">Built a VR horror experience with environmental triggers, suspense pacing, and puzzle progression.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(168,85,247,0.1); color: #a855f7;">SHIPPED</span>
-          </div>
-          <div class="project-item">
-            <div class="project-item-icon">🚗</div>
-            <div class="project-item-info">
-              <div class="project-item-name">ARPG Physics to Car Modern</div>
-              <div class="project-item-desc">Implemented core physics and combat style systems while prototyping an action-RPG inspired gameplay setup.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(168,85,247,0.1); color: #a855f7;">PROTO</span>
-          </div>
-          <div class="project-item">
-            <div class="project-item-icon">🏎️</div>
-            <div class="project-item-info">
-              <div class="project-item-name">Racing Game (Basic Structure)</div>
-              <div class="project-item-desc">Created a basic racing game structure with player controls, track loop, and lap progression mechanics.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(168,85,247,0.1); color: #a855f7;">R&amp;D</span>
-          </div>
-        </div>
-      </div>
-    </div>
+    <footer>
+      CRAFTED WITH ▸ <span>THREE.JS + CANVAS + PURE CSS</span> ▸ &copy; 2025
+      ROHIL SONI · ALL RIGHTS RESERVED
+    </footer>
 
-    <!-- CARD 4: Video Editing -->
-    <div class="card" style="--accent-color: #f59e0b;" data-index="3">
-      <div class="card-connector"></div>
-      <span class="card-number">04</span>
-      <span class="card-icon">🎬</span>
-      <div class="card-domain">Video Editing</div>
-      <h3 class="card-title">VIDEO EDITING</h3>
-      <p class="card-desc">Video editing work for social, studio, and college production workflows with emphasis on storytelling and clean cuts.</p>
-      <div class="card-skills">
-        <span class="skill-tag">Premiere Pro</span>
-        <span class="skill-tag">After Effects</span>
-        <span class="skill-tag">DaVinci Resolve</span>
-        <span class="skill-tag">Motion Graphics</span>
-        <span class="skill-tag">Color Grading</span>
-        <span class="skill-tag">Sound Cleanup</span>
-        <span class="skill-tag">YouTube Shorts</span>
-      </div>
-      <div class="card-projects-trigger" style="--accent-color: #f59e0b;">
-        <div class="trigger-dot" style="background: #f59e0b;"></div>
-        HOVER TO SEE PROJECTS
-        <div class="projects-popup" style="border-color: #f59e0b; box-shadow: 0 -20px 60px rgba(0,0,0,0.8), 0 0 30px rgba(245,158,11,0.1);">
-          <h4 style="color: #f59e0b;">// VIDEO PROJECTS</h4>
-          <div class="project-item">
-            <div class="project-item-icon">📺</div>
-            <div class="project-item-info">
-              <div class="project-item-name">YouTube Video Edits (FoodieVR)</div>
-              <div class="project-item-desc">Edited 4+ YouTube videos for FoodieVR with polished pacing and audience-friendly visual flow.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(245,158,11,0.1); color: #f59e0b;">OPEN SRC</span>
-          </div>
-          <div class="project-item">
-            <div class="project-item-icon">🎞️</div>
-            <div class="project-item-info">
-              <div class="project-item-name">Reels and Shorts Production</div>
-              <div class="project-item-desc">Produced short-form reels and shorts optimized for retention and social platform publishing.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(245,158,11,0.1); color: #f59e0b;">LICENSED</span>
-          </div>
-          <div class="project-item">
-            <div class="project-item-icon">🎓</div>
-            <div class="project-item-info">
-              <div class="project-item-name">College Reel Management</div>
-              <div class="project-item-desc">Handled college reel and highlight edits end-to-end including cutdown planning and final exports.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(245,158,11,0.1); color: #f59e0b;">DEMO</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CARD 5: Graphic Designing -->
-    <div class="card" style="--accent-color: #10b981;" data-index="4">
-      <div class="card-connector"></div>
-      <span class="card-number">05</span>
-      <span class="card-icon">🎨</span>
-      <div class="card-domain">Visual Design</div>
-      <h3 class="card-title">DESIGN &amp; BRANDING</h3>
-      <p class="card-desc">Craft compelling visual narratives through brand systems, design assets, and creative direction that elevate product and marketing presence.</p>
-      <div class="card-skills">
-        <span class="skill-tag">Figma</span>
-        <span class="skill-tag">Adobe Suite</span>
-        <span class="skill-tag">Design Systems</span>
-        <span class="skill-tag">Brand Strategy</span>
-        <span class="skill-tag">Visual Identity</span>
-        <span class="skill-tag">Motion Design</span>
-        <span class="skill-tag">Art Direction</span>
-      </div>
-      <div class="card-projects-trigger" style="--accent-color: #10b981;">
-        <div class="trigger-dot" style="background: #10b981;"></div>
-        HOVER TO SEE PROJECTS
-        <div class="projects-popup" style="border-color: #10b981; box-shadow: 0 -20px 60px rgba(0,0,0,0.8), 0 0 30px rgba(16,185,129,0.1);">
-          <h4 style="color: #10b981;">// DESIGN PROJECTS</h4>
-          <div class="project-item">
-            <div class="project-item-icon">🎯</div>
-            <div class="project-item-info">
-              <div class="project-item-name">End-to-End Brand Identity</div>
-              <div class="project-item-desc">Full brand system with logo variations, color palette, typography guidelines, and asset library for multi-platform consistency.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(16,185,129,0.1); color: #10b981;">SHIPPED</span>
-          </div>
-          <div class="project-item">
-            <div class="project-item-icon">📱</div>
-            <div class="project-item-info">
-              <div class="project-item-name">Social &amp; Marketing Collateral</div>
-              <div class="project-item-desc">Strategic visual content for social campaigns, email templates, and promotional materials with cohesive brand voice.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(16,185,129,0.1); color: #10b981;">LIVE</span>
-          </div>
-          <div class="project-item">
-            <div class="project-item-icon">⚙️</div>
-            <div class="project-item-info">
-              <div class="project-item-name">Product Design System</div>
-              <div class="project-item-desc">Comprehensive component library with UI patterns, iconography, and design tokens for scalable product development.</div>
-            </div>
-            <span class="project-item-status" style="background: rgba(16,185,129,0.1); color: #10b981;">PROTO</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<div id="projects"></div>
-
-<!-- STATS -->
-<section class="stats-section" id="statsSection">
-  <div class="section-header">
-    <h2>BY THE NUMBERS</h2>
-    <p>// a record of shipped work</p>
-  </div>
-  <div class="stats-grid">
-    <div class="stat-box">
-      <span class="stat-num" data-target="9">0</span>
-      <span class="stat-label">Projects Shipped</span>
-    </div>
-    <div class="stat-box">
-      <span class="stat-num" data-target="5">0</span>
-      <span class="stat-label">Domains Mastered</span>
-    </div>
-    <div class="stat-box">
-      <span class="stat-num" data-target="7" data-suffix="+">0</span>
-      <span class="stat-label">App Downloads</span>
-    </div>
-    <div class="stat-box">
-      <span class="stat-num" data-target="2">0</span>
-      <span class="stat-label">Years Building</span>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact-section" id="contactSection">
-  <div class="section-header">
-    <h2>OPEN SIGNAL</h2>
-    <p>// ready to build the future together</p>
-  </div>
-  <div class="contact-links">
-    <a href="mailto:wrohil19@gmail.com" class="contact-link">✉ EMAIL</a>
-    <a href="https://github.com/Rohil-Soni" class="contact-link" target="_blank" rel="noopener noreferrer">⬡ GITHUB</a>
-    <a href="https://www.linkedin.com/in/rohil-soni-258458306/" class="contact-link" target="_blank" rel="noopener noreferrer">◈ LINKEDIN</a>
-    <a href="https://www.instagram.com/soni_rohil19?igsh=MWRrdmFqams0b2dlcQ==" class="contact-link" target="_blank" rel="noopener noreferrer">▶ INSTAGRAM</a>
-  </div>
-</section>
-
-<footer>
-  CRAFTED WITH ▸ <span>THREE.JS + CANVAS + PURE CSS</span> ▸ &copy; 2025 ROHIL SONI · ALL RIGHTS RESERVED
-</footer>
-
-<script type="module" src="/src/main.ts"></script>
-</body>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
