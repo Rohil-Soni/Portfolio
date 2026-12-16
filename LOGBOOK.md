@@ -48,12 +48,33 @@
 - Verified by: a fresh clone followed `npm ci` and `npm run dev` from the README alone.
 
 
+### [Phase 1 / Step 1] Typed project data model with 18 draft entries: done
+- What changed: added `src/data/projects.ts` (exported `Project` type + `projects` array, 18 entries, all `draft: true`); deleted `data/content.json`.
+- Decisions locked in: slugs are lowercase kebab-case (`3d-car-racer`, `ar-hunt`, etc.) and are the section `id`s; `links.repo` is `https://github.com/<owner>/<name>`; `model` stays unset until Phase 5.
+- Deviations from the plan: none. Placeholders (`name` = repo name, `status: 'prototype'`) are not claims and are replaced per project in Step 6.
+- Open questions / follow-ups: repo URLs are unverified until each project is read in Step 6; `structure.md` was not attached for this step.
+- Verified by: `npm run typecheck` and `npm run build` pass; `grep -c "draft: true" src/data/projects.ts` returns 18; `git ls-files data` returns nothing; dev site unchanged.
+
+### [Phase 1 / Step 2] Project renderer and #projects mount: done
+- What changed: added `src/modules/projects.ts` (`initProjects`: project index nav + one `<section id="<slug>">` per non-draft project, createElement/textContent only); `index.html` gets `<div id="projects"></div>` before the stats section; `src/main.ts` imports and calls `initProjects()` after `initPerformanceMode()`.
+- Decisions locked in: section `id` = slug; markup uses BEM classes `project__*` and `project-index__*`; empty optional fields are not rendered; drafts are never rendered; no innerHTML.
+- Deviations from the plan: none.
+- Open questions / follow-ups: markup was unstyled until Step 3; `#projects` sits after the old `#stringSection` cards until Step 4 removes them.
+- Verified by: `npm run typecheck` and `npm run build` pass; no `innerHTML` in `projects.ts`; temporarily publishing one project rendered 1 section and 1 index link (reverted); with all drafts the site is unchanged.
+
 ### [Phase 1 / Step 3] projects.css styles for index and project sections: done
 - What changed: added `src/css/modules/projects.css` (project index pills, project card, status badge, stack/tag pills, highlights list, link buttons; mobile-first with breakpoints at 48em and 64em); imported in `src/main.ts` after `effects.css` and before `responsive.css`.
 - Decisions locked in: all colours come from `variables.css` variables (no hard-coded colours) so dark mode is a variable swap in Phase 2; `#projects:empty` is hidden so the site is unchanged while every project is a draft; class names are `project`, `project__*`, `project-index`, `project-index__*`; `projects.css` must stay before `responsive.css`.
 - Deviations from the plan: none.
 - Open questions / follow-ups: section visuals are intentionally plain until Phase 3 (Figma UI and animation); old card CSS removed in Step 4.
 - Verified by: `npm run typecheck` and `npm run build` pass; `grep` finds no hex/rgb/hsl colours in `projects.css`; import order checked in `main.ts`; temporarily published project checked at 375, 768 and 1280 px with no horizontal scroll (reverted); site unchanged with all drafts.
+
+### [Phase 1 / Step 3b] Fix '#projhects:empty' typo in projects.css: done
+- What changed: corrected `#projhects:empty` to `#projects:empty` in `src/css/modules/projects.css`; added the missing Phase 1 Step 1 and Step 2 entries above the Step 3 entry.
+- Decisions locked in: none new.
+- Deviations from the plan: the Step 3 commit had the selector typo, so the empty `#projects` div kept its padding while every project was a draft; the Step 3 "site unchanged with all drafts" claim was not accurate until this fix. Step 1 and Step 2 entries were not in LOGBOOK.md when Step 3 was merged.
+- Open questions / follow-ups: none.
+- Verified by: `grep -n "projhects" src/css/modules/projects.css` prints nothing; with all drafts, `getComputedStyle(document.getElementById('projects')).display` is `none`; `npm run typecheck` and `npm run build` pass.
 
 ### [Phase 1 / Step 4] Remove old domain-card system; add View projects link: done
 - What changed: deleted `src/modules/cards.ts`, `src/css/modules/cards.css`, `src/css/modules/string-section.css`; removed `#stringSection` (5 domain cards, timeline rail) and the 5 hero nav badges from `index.html`, replaced by one `<a class="badge" href="#projects">▸ View projects</a>`; removed card imports and `initCardVisibility()`/`initCardHoverGlow()` from `src/main.ts`; removed `body.card-hover` rules from `cursor.css`, `.hero-nav`/`.badge-nav` rules from `hero.css`, all rules from `responsive.css` (now a comment-only placeholder); README structure line updated.

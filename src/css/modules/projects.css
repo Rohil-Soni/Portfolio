@@ -2,19 +2,19 @@
    Colours come only from variables.css so dark mode is a variable swap. */
 
 #projects {
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 4rem 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 4rem 1rem;
 }
 
 /*Nothing renders while every project is a draft */
-#projhects:empty {
-    display: none;
+#projects:empty {
+  display: none;
 }
 
 /* -------- Index -------- */
 .project-index {
-    margin-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
 }
 
 .project-index__title {
@@ -184,6 +184,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+
   .project-index__link,
   .project__link {
     transition: background-color 0.2s ease, color 0.2s ease;
