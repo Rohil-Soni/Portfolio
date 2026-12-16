@@ -8,8 +8,8 @@ import './css/modules/section.css';
 import './css/modules/stats.css';
 import './css/modules/contact-footer.css';
 import './css/modules/effects.css';
-import './css/modules/responsive.css';
 import './css/modules/projects.css';
+import './css/modules/responsive.css';
 
 import { initPerformanceMode } from './modules/performance';
 import { initCursor } from './modules/cursor';

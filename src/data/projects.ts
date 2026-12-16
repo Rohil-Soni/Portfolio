@@ -126,3 +126,7 @@ export const projects: Project[] = [
     status: 'prototype', draft: true,
   },
 ];
+
+export function getPublishedProjects(): Project[] {
+  return projects.filter((project) => !project.draft);
+}

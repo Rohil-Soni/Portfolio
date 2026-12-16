@@ -1,3 +1,5 @@
+import { getPublishedProjects } from '../data/projects';
+
 export function animateCounter(el: HTMLElement, target: number, suffix = ''): void {
   let current = 0;
   const step = target / 60;
@@ -15,6 +17,9 @@ export function animateCounter(el: HTMLElement, target: number, suffix = ''): vo
 export function initStatsCounter(): void {
   const statsSection = document.querySelector('.stats-section');
   if (!statsSection) return;
+
+  const shipped = statsSection.querySelector<HTMLElement>('[data-stat="projects"]');
+  if (shipped) shipped.dataset.target = String(getPublishedProjects().length);
 
   const statsObserver = new IntersectionObserver(
     (entries) => {
