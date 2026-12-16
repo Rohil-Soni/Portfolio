@@ -1,54 +1,55 @@
 # LOGBOOK
 
 ### [Phase 0 / Step 1] Add .gitignore, untrack node_modules: done
+
 - What changed: added `.gitignore`; `git rm -r --cached node_modules` (676 files untracked, still present locally); created `LOGBOOK.md`.
 - Decisions locked in: `node_modules/`, `dist/`, `.env*` are ignored for good. Git history was not rewritten.
 - Deviations from the plan: none.
 - Open questions / follow-ups: Pages source setting still unverified (checked in step 5).
 - Verified by: `git ls-files | grep -c '^node_modules/'` returns 0; `git check-ignore -v node_modules/express` matches `.gitignore`; `npm start` still serves the site.
 
-
 ### [Phase 0 / Step 2] Remove dead files and Express server: done
+
 - What changed: deleted `js/modules/stringCanvas.js`, `data/visits.json`, `.env.example`, `server.js`; `npm uninstall express helmet compression`; removed `start` and `dev` scripts from `package.json`.
 - Decisions locked in: `data/content.json` kept until Phase 1. Old branches are never deleted; PRs are merged without `--delete-branch`. Express is gone for good (Vite dev server replaces it in step 3).
 - Deviations from the plan: none.
 - Open questions / follow-ups: no `npm run dev` until step 3 (use `python -m http.server 3000` meanwhile).
 - Verified by: grep showed no remaining references; page loads from a static server and looks unchanged.
 
-
 ### [Phase 0 / Step 3] Vite + TypeScript setup: done
+
 - What changed: added devDependencies `vite` (8.4.1) and `typescript` (7.0.2), Node node-v26.13.1; scripts `dev`, `build`, `preview`, `typecheck`; new `tsconfig.json` (strict), `vite.config.ts` (`base: '/'`), `src/vite-env.d.ts`, `public/CNAME`.
 - Decisions locked in: `base: '/'` (custom domain at root). `build` = `tsc --noEmit && vite build`. Root `index.html` stays the entry.
 - Deviations from the plan: `CNAME` was copied to `public/`, not moved. The root copy stays until step 5, because Pages still deploys from the repo root and needs it there.
 - Open questions / follow-ups: delete root `CNAME` in step 5 after switching Pages to GitHub Actions.
 - Verified by: `npm run typecheck` and `npm run build` pass with zero errors; `dist/CNAME` contains `rohilworks.online`; `npm run dev` and `npm run preview` look identical to the old site.
 
-
 ### [Phase 0 / Step 4] Convert js/ to src/ TypeScript, bundle CSS: done
+
 - What changed: `js/` moved to `src/` and renamed to `.ts`; types added (`PerformanceMode` return type, `NavigatorWithHints`, `HTMLElement` generics on queries, typed callbacks); `css/modules` moved to `src/css/modules`; `css/styles.css` deleted; `src/main.ts` imports the 13 CSS files in the original order; `index.html` now loads `/src/main.ts` and no longer links `css/styles.css`.
 - Decisions locked in: CSS import order in `src/main.ts` is the cascade order, so don't reorder it. Imports have no file extension.
 - Deviations from the plan: none.
 - Open questions / follow-ups: `src/modules/cards.ts` still hijacks the wheel (non-passive listener); Phase 2 removes it. Do NOT trigger a Netlify deploy until Step 5 sets the build command and publish dir.
 - Verified by: `npm run typecheck` and `npm run build` pass with zero errors; dev and preview behave like the old site.
 
-
 ### [Phase 0 / Step 5] Configure Netlify build via netlify.toml: done
+
 - What changed: added `netlify.toml` (build `npm run build`, publish `dist`, `NODE_VERSION=22`); removed root `CNAME`.
 - Decisions locked in: hosting is Netlify with manual deploys (builds stopped in the dashboard), not GitHub Pages. Build config lives in `netlify.toml`, not the dashboard. `public/CNAME` stays so `dist/CNAME` exists.
 - Deviations from the plan: GitHub Actions deploy workflow replaced by Netlify config because Pages is not in use (Pages source set to GitHub Actions, no workflow, no custom domain). Step 3 and Step 4 notes about "Pages deploys from the repo root" are outdated for the same reason. Step 4's first commit had behaviour bugs (class names `pref-lite`/`reduce-motion`, dropped `initCardHoverGlow`, double parallax) that were fixed in a follow-up commit before merge, so "Deviations: none" there is not accurate.
 - Open questions / follow-ups: whether to turn on continuous builds or deploy previews later; whether to remove `public/CNAME` as unneeded on Netlify (kept for now to honour the locked convention).
 - Verified by: local `npm ci && npm run build` succeeds; `dist/index.html` references `/assets/*`; manual Netlify deploy serves the built site on rohilworks.online.
 
-
 ### [Phase 0 / Step 6] Write a real README: done
+
 - What changed: replaced the empty `README.md` with project overview, run and build instructions, structure, deploy and workflow notes, and roadmap.
 - Decisions locked in: README documents Netlify manual deploys and the issue → branch → PR workflow. Roadmap lines are plans, not commitments.
 - Deviations from the plan: none.
 - Open questions / follow-ups: README roadmap must be updated at the end of each phase. Phase 0 is complete once the deploy check passes.
 - Verified by: a fresh clone followed `npm ci` and `npm run dev` from the README alone.
 
-
 ### [Phase 1 / Step 1] Typed project data model with 18 draft entries: done
+
 - What changed: added `src/data/projects.ts` (exported `Project` type + `projects` array, 18 entries, all `draft: true`); deleted `data/content.json`.
 - Decisions locked in: slugs are lowercase kebab-case (`3d-car-racer`, `ar-hunt`, etc.) and are the section `id`s; `links.repo` is `https://github.com/<owner>/<name>`; `model` stays unset until Phase 5.
 - Deviations from the plan: none. Placeholders (`name` = repo name, `status: 'prototype'`) are not claims and are replaced per project in Step 6.
@@ -56,6 +57,7 @@
 - Verified by: `npm run typecheck` and `npm run build` pass; `grep -c "draft: true" src/data/projects.ts` returns 18; `git ls-files data` returns nothing; dev site unchanged.
 
 ### [Phase 1 / Step 2] Project renderer and #projects mount: done
+
 - What changed: added `src/modules/projects.ts` (`initProjects`: project index nav + one `<section id="<slug>">` per non-draft project, createElement/textContent only); `index.html` gets `<div id="projects"></div>` before the stats section; `src/main.ts` imports and calls `initProjects()` after `initPerformanceMode()`.
 - Decisions locked in: section `id` = slug; markup uses BEM classes `project__*` and `project-index__*`; empty optional fields are not rendered; drafts are never rendered; no innerHTML.
 - Deviations from the plan: none.
@@ -63,6 +65,7 @@
 - Verified by: `npm run typecheck` and `npm run build` pass; no `innerHTML` in `projects.ts`; temporarily publishing one project rendered 1 section and 1 index link (reverted); with all drafts the site is unchanged.
 
 ### [Phase 1 / Step 3] projects.css styles for index and project sections: done
+
 - What changed: added `src/css/modules/projects.css` (project index pills, project card, status badge, stack/tag pills, highlights list, link buttons; mobile-first with breakpoints at 48em and 64em); imported in `src/main.ts` after `effects.css` and before `responsive.css`.
 - Decisions locked in: all colours come from `variables.css` variables (no hard-coded colours) so dark mode is a variable swap in Phase 2; `#projects:empty` is hidden so the site is unchanged while every project is a draft; class names are `project`, `project__*`, `project-index`, `project-index__*`; `projects.css` must stay before `responsive.css`.
 - Deviations from the plan: none.
@@ -70,6 +73,7 @@
 - Verified by: `npm run typecheck` and `npm run build` pass; `grep` finds no hex/rgb/hsl colours in `projects.css`; import order checked in `main.ts`; temporarily published project checked at 375, 768 and 1280 px with no horizontal scroll (reverted); site unchanged with all drafts.
 
 ### [Phase 1 / Step 3b] Fix '#projhects:empty' typo in projects.css: done
+
 - What changed: corrected `#projhects:empty` to `#projects:empty` in `src/css/modules/projects.css`; added the missing Phase 1 Step 1 and Step 2 entries above the Step 3 entry.
 - Decisions locked in: none new.
 - Deviations from the plan: the Step 3 commit had the selector typo, so the empty `#projects` div kept its padding while every project was a draft; the Step 3 "site unchanged with all drafts" claim was not accurate until this fix. Step 1 and Step 2 entries were not in LOGBOOK.md when Step 3 was merged.
@@ -77,8 +81,17 @@
 - Verified by: `grep -n "projhects" src/css/modules/projects.css` prints nothing; with all drafts, `getComputedStyle(document.getElementById('projects')).display` is `none`; `npm run typecheck` and `npm run build` pass.
 
 ### [Phase 1 / Step 4] Remove old domain-card system; add View projects link: done
+
 - What changed: deleted `src/modules/cards.ts`, `src/css/modules/cards.css`, `src/css/modules/string-section.css`; removed `#stringSection` (5 domain cards, timeline rail) and the 5 hero nav badges from `index.html`, replaced by one `<a class="badge" href="#projects">▸ View projects</a>`; removed card imports and `initCardVisibility()`/`initCardHoverGlow()` from `src/main.ts`; removed `body.card-hover` rules from `cursor.css`, `.hero-nav`/`.badge-nav` rules from `hero.css`, all rules from `responsive.css` (now a comment-only placeholder); README structure line updated.
 - Decisions locked in: the wheel-hijack listener is gone for good; `responsive.css` stays as the LAST CSS import; `projects.css` goes before it; `.section-header`, `.badge`, `.hero-badges` and `--card-bg`/`--card-border` are kept (used by stats, contact, hero, projects).
 - Deviations from the plan: Step 3 imported `projects.css` after `responsive.css`, contrary to the plan and to its own LOGBOOK entry; corrected in this step. The `.hero-nav` rules were dead code (HTML used `hero-badges`) and were removed with the badges.
 - Open questions / follow-ups: the "View projects" link has no visible target until the first project is published (Step 6), so do not deploy before then; README project-structure block has a missing newline before `Resume/` (fix in Step 7); `footer` copyright and stale stats numbers are still pending (Step 5 and Phase 2).
 - Verified by: `npm run typecheck` and `npm run build` pass; grep finds no remaining `stringSection|cardsContainer|string-section|badge-nav|hero-nav|data-card-target|card-hover|initCard|timeline-` references; `document.getElementById('stringSection')` is `null`; dev shows hero straight to stats with normal scrolling, cursor/particles/parallax working.
+
+### [Phase 1 / Step 5] "Projects Shipped" stat driven by published project count: done
+
+- What changed: added `getPublishedProjects()` to `src/data/projects.ts`; `src/modules/projects.ts` and `src/modules/stats.ts` both use it; the "Projects Shipped" number in `index.html` is marked `data-stat="projects"` and its `data-target` is set from the published count at load; `src/main.ts` now imports `projects.css` before `responsive.css`.
+- Decisions locked in: "published" means `draft: false` and is defined only in `getPublishedProjects()`; the stat equals the number of published projects (it reads 0 until Step 6 publishes the first one).
+- Deviations from the plan: the Step 4 import-order fix was not actually applied when Step 4 merged (`projects.css` was still after `responsive.css`), so the Step 4 LOGBOOK claim that it was corrected was not accurate until this step.
+- Open questions / follow-ups: the other three stats are STALE PLACEHOLDERS for Rohil to decide on: "Domains Mastered" = 5 (the five domain cards were removed in Step 4, so this no longer matches anything on the page), "App Downloads" = 7+, "Years Building" = 2.
+- Verified by: `npm run typecheck` and `npm run build` pass; `grep` shows the draft filter only inside `getPublishedProjects`; with all drafts the stat reads 0; temporarily publishing two projects made it count up to 2 and render 2 sections (reverted); `projects.css` is imported before `responsive.css`.

@@ -1,4 +1,4 @@
-import { projects, type Project } from '../data/projects';
+import { getPublishedProjects, type Project } from '../data/projects';
 
 const STATUS_LABEL: Record<Project['status'], string> = {
   shipped: 'Shipped',
@@ -86,7 +86,7 @@ export function initProjects(): void {
   const mount = document.getElementById('projects');
   if (!mount) return;
 
-  const published = projects.filter((project) => !project.draft);
+  const published = getPublishedProjects();
   if (published.length === 0) return;
 
   mount.appendChild(buildIndex(published));
