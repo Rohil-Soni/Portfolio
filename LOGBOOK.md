@@ -95,3 +95,10 @@
 - Deviations from the plan: the Step 4 import-order fix was not actually applied when Step 4 merged (`projects.css` was still after `responsive.css`), so the Step 4 LOGBOOK claim that it was corrected was not accurate until this step.
 - Open questions / follow-ups: the other three stats are STALE PLACEHOLDERS for Rohil to decide on: "Domains Mastered" = 5 (the five domain cards were removed in Step 4, so this no longer matches anything on the page), "App Downloads" = 7+, "Years Building" = 2.
 - Verified by: `npm run typecheck` and `npm run build` pass; `grep` shows the draft filter only inside `getPublishedProjects`; with all drafts the stat reads 0; temporarily publishing two projects made it count up to 2 and render 2 sections (reverted); `projects.css` is imported before `responsive.css`.
+
+### [Phase 1 / Step 6a] Write up Virtual Glasses Try-On (production-try-on): done
+- What changed: filled the `production-try-on` entry in `src/data/projects.ts` (name, tagline, 3 overview paragraphs, role, stack, 5 highlights, tags, repo + live links, status `shipped`) and set `draft: false`.
+- Decisions locked in: display name is "Virtual Glasses Try-On" (slug stays `production-try-on`); live link is https://rohil-soni.github.io/Production_Try_On/; role is "Sole developer: face tracking, 3D rendering, fit logic and UI" (Rohil confirmed); status `shipped`.
+- Deviations from the plan: none.
+- Open questions / follow-ups: no `demo` link or screenshots (none supplied; add web-ready WebP later if wanted); wording to be revisited if Rohil wants less technical copy.
+- Verified by: `npm run typecheck` and `npm run build` pass; section and index link render at 375, 768 and 1280 px with no horizontal scroll; Projects Shipped stat reads 1; "View projects" scrolls to the section.
