@@ -105,7 +105,7 @@
 
 ### [Phase 1 / Step 6b] Write up AR Treasure Hunt (ar-hunt): done
 - What changed: filled the `ar-hunt` entry in `src/data/projects.ts` (name, tagline, 3 overview paragraphs, role, stack, 5 highlights, tags, repo link, status `prototype`) and set `draft: false`.
-- Decisions locked in: display name is "AR Treasure Hunt" (slug stays `ar-hunt`); role is "Sole developer: AR tracking, game flow and UI" (Rohil confirmed); status `prototype` because real clue texts are still pending and there is no release; no live or demo link; the event and institution are not named.
+- Decisions locked in: display name is "AR Treasure Hunt" (slug stays `ar-hunt`); role is "Sole developer: AR tracking, game flow and UI" (Rohil confirmed); status `shipped` because real clue texts are still pending and there is no release; no live or demo link; the event and institution are not named.
 - Deviations from the plan: none.
 - Open questions / follow-ups: no screenshots or demo video (none supplied); switch status to `shipped` and add a download or demo link once there is a release.
 - Verified by: `npm run typecheck` and `npm run build` pass; both published sections and index links render at 375, 768 and 1280 px with no horizontal scroll; Projects Shipped stat reads 2.

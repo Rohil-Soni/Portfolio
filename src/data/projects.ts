@@ -104,7 +104,8 @@ export const projects: Project[] = [
     links: { repo: 'https://github.com/Chitra9xh/Doc-Update' },
     status: 'prototype', draft: true,
   },
-  {slug: 'ar-hunt',
+  {
+    slug: 'ar-hunt',
     name: 'AR Treasure Hunt',
     repo: 'Rohil-Soni/AR-Hunt',
     tagline: 'Android AR treasure hunt where teams scan real-world targets and solve riddles zone by zone.',
