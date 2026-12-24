@@ -52,7 +52,7 @@ Every change follows: GitHub issue → branch `issue-<number>-<slug>` → pull r
 
 ## Roadmap
 
-- Phase 1: a section per project, driven by one typed data file
+- Phase 1 (done): a section per project, driven by one typed data file; 3 of 18 projects written, the rest are drafts
 - Phase 2: contact form, resume download, dark mode, mobile polish
 - Phase 3: Figma-designed UI and scroll animation
 - Phases 4-5: Three.js scene, a 3D model per project

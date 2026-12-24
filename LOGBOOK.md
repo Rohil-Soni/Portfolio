@@ -104,27 +104,29 @@
 - Verified by: `npm run typecheck` and `npm run build` pass; section and index link render at 375, 768 and 1280 px with no horizontal scroll; Projects Shipped stat reads 1; "View projects" scrolls to the section.
 
 ### [Phase 1 / Step 6b] Write up AR Treasure Hunt (ar-hunt): done
-- What changed: filled the `ar-hunt` entry in `src/data/projects.ts` (name, tagline, 3 overview paragraphs, role, stack, 5 highlights, tags, repo link, status `prototype`) and set `draft: false`.
-- Decisions locked in: display name is "AR Treasure Hunt" (slug stays `ar-hunt`); role is "Sole developer: AR tracking, game flow and UI" (Rohil confirmed); status `shipped` because real clue texts are still pending and there is no release; no live or demo link; the event and institution are not named.
+- What changed: filled the `ar-hunt` entry in `src/data/projects.ts` (name, tagline, 3 overview paragraphs, role, stack, 5 highlights, tags, repo link, status `shipped`) and set `draft: false`.
+- Decisions locked in: display name is "AR Treasure Hunt" (slug stays `ar-hunt`); role is "Sole developer: AR tracking, game flow and UI" (Rohil confirmed); status `shipped` (Rohil's call); no live or demo link; the event and institution are not named.
 - Deviations from the plan: none.
-- Open questions / follow-ups: no screenshots or demo video (none supplied); switch status to `shipped` and add a download or demo link once there is a release.
+- Open questions / follow-ups: no screenshots or demo video (none supplied); add a download or demo link once there is a release; real clue texts are still pending.
 - Verified by: `npm run typecheck` and `npm run build` pass; both published sections and index links render at 375, 768 and 1280 px with no horizontal scroll; Projects Shipped stat reads 2.
 
 ### [Phase 1 / Step 6c] Write up Dare Tiles (dare-tiles): done
-- What changed: filled the `dare-tiles` entry in `src/data/projects.ts` (name, tagline, 3 overview paragraphs, role, stack, 4 highlights, tags, repo link, status `prototype`) and set `draft: false`.
-- Decisions locked in: display name "Dare Tiles" (slug stays `dare-tiles`); role is "Sole developer: game design, AR setup and Editor tooling" (Rohil confirmed); status `shipped
-`; no live or demo link. Steps 6b and 6c share one branch and one PR.
+- What changed: filled the `dare-tiles` entry in `src/data/projects.ts` (name, tagline, 3 overview paragraphs, role, stack, 4 highlights, tags, repo link, status `shipped`) and set `draft: false`.
+- Decisions locked in: display name "Dare Tiles" (slug stays `dare-tiles`); role is "Sole developer: game design, AR setup and Editor tooling" (Rohil confirmed); status `shipped` (Rohil's call); no live or demo link. Steps 6b and 6c shared one branch and one PR (#34).
 - Deviations from the plan: the content comes only from the repo README. The repo's `main` held just the starter Unity project (2 commits, 8 Nov) with no scenes, scripts or dare assets, so the README claims could not be checked against code.
-- Open questions / follow-ups: push the real project (scenes, scripts, dares; without the 132 MB Vuforia package) so the Repository link shows the game; add a release or demo link and set status `shipped` if it was played; no screenshots yet.
+- Open questions / follow-ups: push the real project (scenes, scripts, dares; without the 132 MB Vuforia package) so the Repository link shows the game; add a release or demo link; no screenshots yet.
 - Verified by: `npm run typecheck` and `npm run build` pass; all three published sections and index links render at 375, 768 and 1280 px with no horizontal scroll; Projects Shipped stat reads 3.
 
 ### [Phase 1 / Step 7] README fix, LOGBOOK status alignment, deploy check: done
-- What changed: README project-structure block newline fixed and Roadmap marks Phase 1 done; Step 6b/6c LOGBOOK statuses aligned with `src/data/projects.ts`.
+- What changed: README project-structure block newline fixed; Step 6b/6c statuses aligned with `src/data/projects.ts`.
 - Decisions locked in: 3 of 18 projects are published; the other 15 stay `draft: true` until written. Deploys stay manual on Netlify.
-- Deviations from the plan: Steps 6b and 6c shared one branch and one PR (#34) at Rohil's request. The 6b/6c LOGBOOK entries disagreed with the code on `status` and are corrected here.
-- Open questions / follow-ups: the other three stats (Domains Mastered, App Downloads, Years Building) are old placeholders and need real values or removal; 15 projects still to write; Dare-Tiles real project not yet pushed; optional Step 8 (Node alignment).
-- Verified by: `npm run typecheck` and `npm run build` pass; `npm run preview` checked at 375, 768 and 1280 px with no horizontal scroll; Projects Shipped stat reads 3; Slow 4G reload usable; Netlify deploy checked on rohilworks.online (fill in after step 11).
-- Decisions locked in: display name "Dare Tiles" (slug stays `dare-tiles`); role is "Sole developer: game design, AR setup and Editor tooling" (Rohil confirmed); status `prototype`; no live or demo link. Steps 6b and 6c share one branch and one PR.
-- Deviations from the plan: the content comes only from the repo README. The repo's `main` held just the starter Unity project (2 commits, 8 Nov) with no scenes, scripts or dare assets, so the README claims could not be checked against code.
-- Open questions / follow-ups: push the real project (scenes, scripts, dares; without the 132 MB Vuforia package) so the Repository link shows the game; add a release or demo link and set status `shipped` if it was played; no screenshots yet.
-- Verified by: `npm run typecheck` and `npm run build` pass; all three published sections and index links render at 375, 768 and 1280 px with no horizontal scroll; Projects Shipped stat reads 3.
+- Deviations from the plan: Steps 6b and 6c shared one branch and one PR (#34) at Rohil's request. The Step 7 PR (#36) did not apply cleanly: the README Roadmap line was not updated, the 6b/6c LOGBOOK entries kept `prototype` wording or a broken line, and four lines were duplicated into this entry. All corrected in Step 8's PR.
+- Open questions / follow-ups: the other three stats (Domains Mastered, App Downloads, Years Building) are old placeholders and need real values or removal; 15 projects still to write; Dare-Tiles real project not yet pushed.
+- Verified by: `npm run typecheck` and `npm run build` pass; `npm run preview` checked at 375, 768 and 1280 px with no horizontal scroll; Projects Shipped stat reads 3; [Netlify deploy to rohilworks.online: WRITE WHAT YOU SAW, or "not yet deployed"].
+
+### [Phase 1 / Step 8] Align Node version and clean up Phase 1 leftovers: done
+- What changed: added `.nvmrc` (22) and `engines.node >=22` in `package.json`; README Roadmap marks Phase 1 done; removed stray `issue.md` and `pr.md`; rewrote LOGBOOK Steps 6b, 6c and 7.
+- Decisions locked in: Node 22 is the project version everywhere (`.nvmrc`, `engines`, `NODE_VERSION` in `netlify.toml`, README).
+- Deviations from the plan: none beyond the Step 7 corrections listed above.
+- Open questions / follow-ups: stats placeholders; Phase 2 (contact form, resume download, dark mode, mobile polish).
+- Verified by: `npm run typecheck` and `npm run build` pass; `node -v` reports 22.x.
