@@ -109,3 +109,10 @@
 - Deviations from the plan: none.
 - Open questions / follow-ups: no screenshots or demo video (none supplied); switch status to `shipped` and add a download or demo link once there is a release.
 - Verified by: `npm run typecheck` and `npm run build` pass; both published sections and index links render at 375, 768 and 1280 px with no horizontal scroll; Projects Shipped stat reads 2.
+
+### [Phase 1 / Step 6c] Write up Dare Tiles (dare-tiles): done
+- What changed: filled the `dare-tiles` entry in `src/data/projects.ts` (name, tagline, 3 overview paragraphs, role, stack, 4 highlights, tags, repo link, status `prototype`) and set `draft: false`.
+- Decisions locked in: display name "Dare Tiles" (slug stays `dare-tiles`); role is "Sole developer: game design, AR setup and Editor tooling" (Rohil confirmed); status `prototype`; no live or demo link. Steps 6b and 6c share one branch and one PR.
+- Deviations from the plan: the content comes only from the repo README. The repo's `main` held just the starter Unity project (2 commits, 8 Nov) with no scenes, scripts or dare assets, so the README claims could not be checked against code.
+- Open questions / follow-ups: push the real project (scenes, scripts, dares; without the 132 MB Vuforia package) so the Repository link shows the game; add a release or demo link and set status `shipped` if it was played; no screenshots yet.
+- Verified by: `npm run typecheck` and `npm run build` pass; all three published sections and index links render at 375, 768 and 1280 px with no horizontal scroll; Projects Shipped stat reads 3.
