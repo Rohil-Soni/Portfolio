@@ -33,7 +33,7 @@ src/modules/          one TypeScript module per feature
 src/css/modules/      CSS files, imported in order from main.ts (order = cascade)
 public/CNAME          copied as-is into dist/
 src/data/projects.ts  typed project data (18 projects; draft: true hides one)
-Resume/               resume files
+public/Rohil-Soni-Resume.pdf  resume used by both download links
 LOGBOOK.md            one entry per completed step
 netlify.toml          Netlify build settings
 ```

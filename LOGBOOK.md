@@ -130,3 +130,10 @@
 - Deviations from the plan: none beyond the Step 7 corrections listed above.
 - Open questions / follow-ups: stats placeholders; Phase 2 (contact form, resume download, dark mode, mobile polish).
 - Verified by: `npm run typecheck` and `npm run build` pass; `node -v` reports 22.x.
+
+### [Phase 2 / Step 1] Resume download in hero and contact section: done
+- What changed: moved `Resume/Rezume.pdf` to `public/Rohil-Soni-Resume.pdf`; added download links to the hero and contact section in `index.html`; deleted the three old resume PDFs and `Resume_Updated.md`; updated the README structure block.
+- Decisions locked in: the resume is always served at `/Rohil-Soni-Resume.pdf`; to update it, replace that file and keep the name. Phone number on the PDF confirmed by Rohil before publishing.
+- Deviations from the plan: none.
+- Open questions / follow-ups: check the PDF at the live URL after the next manual Netlify deploy; hero buttons are about 29px tall and need 44px in the mobile step. Phase 1 Step 7 left its deploy check unfilled: on 2026-12-25 rohilworks.online was serving the current `main` build with all three published projects.
+- Verified by: `npm run typecheck` and `npm run build` pass; `dist/Rohil-Soni-Resume.pdf` exists; both links download the PDF in `npm run preview`; no horizontal scroll at 375 and 1280 px.
