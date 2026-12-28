@@ -1,5 +1,5 @@
 export function initContactForm(): void {
-    const form = document.querySelector<HTMLFormElement>('#contactform');
+    const form = document.querySelector<HTMLFormElement>('#contactForm');
     const button = document.querySelector<HTMLButtonElement>('#contactSubmit');
     const status = document.querySelector<HTMLElement>('#contactStatus');
     if (!form || !button || !status) return;
@@ -20,20 +20,20 @@ export function initContactForm(): void {
         try {
             const response = await fetch(form.action, {
                 method: 'POST',
-                headers: { Accepts: 'application/json' },
+                headers: { Accept: 'application/json' },
                 body: data,
                 signal: AbortSignal.timeout(20000),
             });
             const result = (await response.json()) as { success?: boolean };
             if (!response.ok || result.success !== true) {
-                throw new Error('Form service returned ${response.status}');
+                throw new Error(`Form service returned ${response.status}`);
             }
 
             form.reset();
             showStatus('success', 'Message sent. Thank you, I will reply by email.');
         } catch (error) {
             console.error('Contact form failed', error);
-            showStatus('error', 'Failed to send message. Please try again.');
+            showStatus('error', `Failed to send message. Please try again.`);
             appendMailtoFallback(status, data);
         } finally {
             button.disabled = false;

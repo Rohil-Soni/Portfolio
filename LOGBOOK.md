@@ -144,3 +144,10 @@
 - Deviations from the plan: Step 1 accidentally dropped the ✉ icon from the EMAIL button; restored here.
 - Open questions / follow-ups: send one test message from the live site after the next manual Netlify deploy; the honeypot is the only spam protection in our code, add hCaptcha if spam gets through.
 - Verified by: `npm run typecheck` and `npm run build` pass; a real test message arrived by email; offline mode shows the error and the "Email me instead" link with the typed text kept; no horizontal scroll at 375 and 1280 px.
+
+### [Phase 2 / Step 2b] Fix contact form script not running: done
+- What changed: in `src/modules/contact.ts`, corrected the form selector (`#contactform` to `#contactForm`), the `Accept` header name, the error log template string and the space before the fallback link; in `index.html`, corrected the `contact-from__field` class.
+- Decisions locked in: none new.
+- Deviations from the plan: Step 2 was merged with these typos, so `contact.ts` never ran and visitors were sent to a Web3Forms page. The Step 2 claim that offline mode showed the error and email link was not accurate until this fix.
+- Open questions / follow-ups: send one test message from the live site after the next manual Netlify deploy.
+- Verified by: `npm run typecheck` and `npm run build` pass; `grep` finds none of the typos; sending a message keeps the visitor on the page and shows the success text; offline mode shows the error and the "Email me instead" link with the typed text kept.
