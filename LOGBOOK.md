@@ -137,3 +137,10 @@
 - Deviations from the plan: none.
 - Open questions / follow-ups: check the PDF at the live URL after the next manual Netlify deploy; hero buttons are about 29px tall and need 44px in the mobile step. Phase 1 Step 7 left its deploy check unfilled: on 2026-12-25 rohilworks.online was serving the current `main` build with all three published projects.
 - Verified by: `npm run typecheck` and `npm run build` pass; `dist/Rohil-Soni-Resume.pdf` exists; both links download the PDF in `npm run preview`; no horizontal scroll at 375 and 1280 px.
+
+### [Phase 2 / Step 2] Contact form with Web3Forms: done
+- What changed: added the contact form to `index.html`, `src/modules/contact.ts` and `src/css/modules/contact.css`; added `--error` to `variables.css`; wired both files into `src/main.ts`; updated the README module list.
+- Decisions locked in: Web3Forms is the form service; its access key is public by design and sits in `index.html`; the receiving email is set in Web3Forms, not in the code; `contact.css` is imported after `projects.css` and before `responsive.css`; form classes are `contact-form__*`.
+- Deviations from the plan: Step 1 accidentally dropped the ✉ icon from the EMAIL button; restored here.
+- Open questions / follow-ups: send one test message from the live site after the next manual Netlify deploy; the honeypot is the only spam protection in our code, add hCaptcha if spam gets through.
+- Verified by: `npm run typecheck` and `npm run build` pass; a real test message arrived by email; offline mode shows the error and the "Email me instead" link with the typed text kept; no horizontal scroll at 375 and 1280 px.

@@ -32,7 +32,9 @@
         </p>
         <nav class="hero-badges" aria-label="Primary navigation">
           <a class="badge" href="#projects">▸ View projects</a>
-          <a class="badge" href="/Rohil-Soni-Resume.pdf" download>↓ Download Resume</a>
+          <a class="badge" href="/Rohil-Soni-Resume.pdf" download
+            >↓ Download Resume</a
+          >
         </nav>
       </div>
       <div class="scroll-hint">
@@ -75,9 +77,77 @@
         <h2>OPEN SIGNAL</h2>
         <p>// ready to build the future together</p>
       </div>
+      <form
+        class="contact-form"
+        id="contactForm"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+      >
+        <input
+          type="hidden"
+          name="access_key"
+          value="429d599f-39e9-47d0-930c-3db8ab183083"
+        />
+        <input
+          type="hidden"
+          name="subject"
+          value="New message from rohilworks.online"
+        />
+        <input
+          type="checkbox"
+          name="botcheck"
+          tabindex="-1"
+          autocomplete="off"
+          hidden
+        />
+        <div class="contact-form__field">
+          <label class="contact-form__label" for="contactName">Name</label>
+          <input
+            class="contact-form__input"
+            id="contactName"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+          />
+        </div>
+        <div class="contact-form__field">
+          <label class="contact-form__label" for="contactEmail">Email</label>
+          <input
+            class="contact-form__input"
+            id="contactEmail"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+        </div>
+        <div class="contact-from__field">
+          <label class="contact-form__label" for="contactMessage"
+            >Message</label
+          >
+          <textarea
+            class="contact-form__input"
+            id="contactMessage"
+            name="message"
+            rows="6"
+            required
+          ></textarea>
+        </div>
+        <button class="contact-form__submit" id="contactSubmit" type="submit">
+          SEND MESSAGE
+        </button>
+        <p
+          class="contact-form__status"
+          id="contactStatus"
+          aria-live="polite"
+        ></p>
+      </form>
       <div class="contact-links">
-        <a href="mailto:wrohil19@gmail.com" class="contact-link">EMAIL</a>
-        <a href="/Rohil-Soni-Resume.pdf" class="contact-link" download>↓ RESUME</a>
+        <a href="mailto:wrohil19@gmail.com" class="contact-link">✉ EMAIL</a>
+        <a href="/Rohil-Soni-Resume.pdf" class="contact-link" download
+          >↓ RESUME</a
+        >
         <a
           href="https://github.com/Rohil-Soni"
           class="contact-link"

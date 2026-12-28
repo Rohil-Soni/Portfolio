@@ -9,6 +9,7 @@ import './css/modules/stats.css';
 import './css/modules/contact-footer.css';
 import './css/modules/effects.css';
 import './css/modules/projects.css';
+import './css/modules/contact.css';
 import './css/modules/responsive.css';
 
 import { initPerformanceMode } from './modules/performance';
@@ -17,6 +18,7 @@ import { initParticles } from './modules/particles';
 import { initStatsCounter } from './modules/stats';
 import { initHeroParallax } from './modules/parallax';
 import { initProjects } from './modules/projects';
+import { initContactForm } from './modules/contact';
 
 async function initPortfolioApp(): Promise<void> {
   const { perfLite } = initPerformanceMode();
@@ -25,6 +27,7 @@ async function initPortfolioApp(): Promise<void> {
   initParticles();
   initStatsCounter();
   initProjects();
+  initContactForm();
 
   if (!perfLite) {
     initHeroParallax();
