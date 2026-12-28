@@ -33,7 +33,7 @@ export function initContactForm(): void {
             showStatus('success', 'Message sent. Thank you, I will reply by email.');
         } catch (error) {
             console.error('Contact form failed', error);
-            showStatus('error', 'Failed to send message. Please try again.');
+            showStatus('error', 'Failed to send message. Please try again. ');
             appendMailtoFallback(status, data);
         } finally {
             button.disabled = false;
