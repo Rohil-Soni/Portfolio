@@ -10,6 +10,7 @@
   --card-border: #b89a75;
   --text: #2d241a;
   --text-dim: #5e4d3b;
+  --error: #8c2a1c;
   --glow: 0 16px 30px rgba(66, 39, 18, 0.2);
   --glow2: 0 10px 20px rgba(54, 95, 77, 0.22);
 }
