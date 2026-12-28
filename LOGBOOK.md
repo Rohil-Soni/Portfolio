@@ -151,3 +151,10 @@
 - Deviations from the plan: Step 2 was merged with these typos, so `contact.ts` never ran and visitors were sent to a Web3Forms page. The Step 2 claim that offline mode showed the error and email link was not accurate until this fix.
 - Open questions / follow-ups: send one test message from the live site after the next manual Netlify deploy.
 - Verified by: `npm run typecheck` and `npm run build` pass; `grep` finds none of the typos; sending a message keeps the visitor on the page and shows the success text; offline mode shows the error and the "Email me instead" link with the typed text kept.
+
+### [Phase 2 / Step 3] Hero and cursor colours moved to variables: done
+- What changed: replaced every hard-coded colour in `hero.css` and `cursor.css` with variables; added 21 variables to `variables.css`, grouped by purpose; added the missing space before the "Email me instead" link in `contact.ts`.
+- Decisions locked in: new variables are named by role, not colour (`--border`, `--shadow`, `--button-top`); later colour steps reuse these before adding new ones.
+- Deviations from the plan: a few near-identical browns, whites and shadows were merged into shared variables, so some pixels differ by up to 8 out of 255 (not visible). Step 2b said the space before the fallback link was fixed, but it was not until this step.
+- Open questions / follow-ups: contact-footer, stats, section, base, effects, animations and `particles.ts` still have hard-coded colours.
+- Verified by: `npm run typecheck` and `npm run build` pass; `grep` finds no hex/rgb colours in `hero.css` or `cursor.css`; every variable they use exists in `variables.css`; before and after screenshots match at 375 and 1280 px.
