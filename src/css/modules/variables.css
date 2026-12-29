@@ -16,24 +16,33 @@
 
   /* text and titles */
   --text-strong: #5f432c;
+  --text-muted: #6b5541;
   --title-start: #5d3d21;
   --title-mid: #a77c4f;
   --title-end: #684325;
+  --heading-end: #98724b;
 
   /* surfaces, borders and shadows */
   --surface-top: rgba(255, 255, 255, 0.6);
   --surface-bottom: rgba(255, 255, 255, 0.15);
   --border: rgba(123, 85, 56, 0.35);
+  --border-soft: rgba(111, 79, 52, 0.22);
+  --line: rgba(111, 79, 52, 0.55);
   --bevel-light: rgba(255, 255, 255, 0.72);
   --bevel-dark: rgba(118, 86, 58, 0.3);
   --shadow: rgba(72, 46, 27, 0.2);
+  --shadow-soft: rgba(72, 46, 27, 0.15);
   --shadow-strong: rgba(71, 45, 24, 0.28);
 
-  /* buttons */
+  /* buttons and contact links */
   --button-top: #f8f0e1;
   --button-bottom: #ddc8aa;
   --button-top-hover: #fdf7ea;
   --button-bottom-hover: #e7d4b7;
+  --link-text: #4f3824;
+  --link-text-hover: #3f2f20;
+  --sweep-start: rgba(123, 85, 56, 0.24);
+  --sweep-end: rgba(185, 138, 76, 0.22);
 
   /* background washes and grid */
   --wash-light: rgba(255, 255, 255, 0.55);

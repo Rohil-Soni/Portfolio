@@ -22,17 +22,17 @@
   overflow: hidden;
   transition: all 0.3s;
   box-shadow:
-    inset 2px 2px 0 rgba(255,255,255,0.72),
-    inset -2px -2px 0 rgba(121,88,57,0.28),
-    0 15px 24px rgba(72,46,26,0.15);
+    inset 2px 2px 0 var(--bevel-light),
+    inset -2px -2px 0 var(--bevel-dark),
+    0 15px 24px var(--shadow-soft);
 }
 
 .stat-box:hover {
   border-color: var(--accent);
   box-shadow:
-    inset 2px 2px 0 rgba(255,255,255,0.76),
-    inset -2px -2px 0 rgba(115,84,54,0.3),
-    0 18px 28px rgba(73,46,25,0.18);
+    inset 2px 2px 0 var(--bevel-light),
+    inset -2px -2px 0 var(--bevel-dark),
+    0 18px 28px var(--shadow);
   transform: translateY(-4px);
 }
 
@@ -43,7 +43,7 @@
   left: 0;
   right: 0;
   height: 5px;
-  background: linear-gradient(90deg, transparent, rgba(123,85,56,0.6), transparent);
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
   opacity: 0.45;
 }
 
@@ -51,7 +51,7 @@
   font-family: 'Fraunces', serif;
   font-size: 3rem;
   font-weight: 700;
-  color: #5f4025;
+  color: var(--text-strong);
   display: block;
   line-height: 1;
   margin-bottom: 0.5rem;
@@ -61,6 +61,6 @@
   font-family: 'DM Sans', sans-serif;
   font-size: 0.7rem;
   letter-spacing: 0.15em;
-  color: #6a543f;
+  color: var(--text-muted);
   text-transform: uppercase;
 }

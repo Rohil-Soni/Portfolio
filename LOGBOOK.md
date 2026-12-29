@@ -158,3 +158,10 @@
 - Deviations from the plan: a few near-identical browns, whites and shadows were merged into shared variables, so some pixels differ by up to 8 out of 255 (not visible). Step 2b said the space before the fallback link was fixed, but it was not until this step.
 - Open questions / follow-ups: contact-footer, stats, section, base, effects, animations and `particles.ts` still have hard-coded colours.
 - Verified by: `npm run typecheck` and `npm run build` pass; `grep` finds no hex/rgb colours in `hero.css` or `cursor.css`; every variable they use exists in `variables.css`; before and after screenshots match at 375 and 1280 px.
+
+### [Phase 2 / Step 4] Contact, footer, stats and section colours moved to variables: done
+- What changed: replaced every hard-coded colour in `contact-footer.css`, `stats.css` and `section.css` with variables; added 9 variables to `variables.css`; added the missing space before the "Email me instead" link in `contact.ts`.
+- Decisions locked in: contact links and hero buttons share `--button-top` and `--button-bottom`; dividers use `--line` or `--border-soft`.
+- Deviations from the plan: near-identical shades were merged, so some pixels differ by up to 10 out of 255 (not visible). Steps 2b and 3 both said the space in `contact.ts` was fixed, but the edit was in neither commit; it is fixed here.
+- Open questions / follow-ups: base, effects, animations and `particles.ts` still have hard-coded colours.
+- Verified by: `npm run typecheck` and `npm run build` pass; `grep` finds no hex/rgb colours in the three CSS files; every variable they use exists in `variables.css`; before and after screenshots match at 375 and 1280 px.
