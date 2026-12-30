@@ -1,2 +1,94 @@
-/* Global responsive overrides. Keep this import last in src/main.ts.
-   Card-related rules were removed in Phase 1 / Step 4. */
+/* Global responsive overrides. Keep this import last in src/main.ts. */
+
+/* ALL SIZES: tap targets of at least 44px, small text of at least 12px */
+.hero {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.badge,
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 0.8rem;
+}
+
+.scroll-hint span,
+.stat-label,
+footer {
+  font-size: 0.75rem;
+}
+
+.scroll-hint span {
+  white-space: nowrap;
+}
+
+/* PHONES AND SMALL TABLETS */
+@media (max-width: 47.99em) {
+  .hero {
+    padding: 5rem 1rem 7rem;
+  }
+
+  .hero-content {
+    padding: 2rem 1.25rem;
+  }
+
+  .hero-tag {
+    letter-spacing: 0.15em;
+  }
+
+  .hero-sub {
+    letter-spacing: 0.06em;
+    margin-bottom: 2rem;
+  }
+
+  .stats-section,
+  .contact-section {
+    padding: 4rem 1rem;
+  }
+
+  .contact-section::before {
+    height: 3rem;
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .stat-box {
+    padding: 1.5rem 0.5rem;
+  }
+
+  .stat-label {
+    letter-spacing: 0.08em;
+  }
+
+  .contact-links {
+    gap: 0.75rem;
+  }
+
+  .contact-link {
+    padding: 0.8rem 1.25rem;
+  }
+}
+
+/* SHORT SCREENS, such as a phone held sideways */
+@media (max-height: 30em) {
+  .hero {
+    padding-top: 4.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .scroll-hint {
+    display: none;
+  }
+}
