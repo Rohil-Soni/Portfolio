@@ -193,3 +193,10 @@
 - Deviations from the plan: Step 7 was merged with the button inside `.hero-grid`, so it was faded and drifting on phones, and hidden on desktop. The Step 7 PR text said this was fixed, but it was not until this step.
 - Open questions / follow-ups: none.
 - Verified by: `npm run typecheck` and `npm run build` pass; the button is solid, does not move and works at 375 and 1280 px in both themes.
+
+### [Phase 2 / Step 8] Mobile layout pass: done
+- What changed: filled `responsive.css` with rules for phones, small tablets and short screens; hero uses `100svh`; hero and contact buttons are at least 44px tall; smallest text is 12px; stats show in two columns on phones; moved the theme toggle out of `.hero-grid` in `index.html`.
+- Decisions locked in: phone rules apply below 768 px (`47.99em`); tap targets are at least 44px and text at least 12px at every size.
+- Deviations from the plan: Steps 7 and 7b both said the toggle was moved out of `.hero-grid`, but the `index.html` edit was in neither merge; it is fixed here. The larger buttons and small text also apply on desktop.
+- Open questions / follow-ups: check on a real phone after the next Netlify deploy.
+- Verified by: `npm run typecheck` and `npm run build` pass; `grep` confirms `.hero-grid` is closed before the button; no horizontal scroll at 320, 375, 768, 1024 and 1440 px; the toggle is solid and does not move.
