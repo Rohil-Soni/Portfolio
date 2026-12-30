@@ -172,3 +172,10 @@
 - Deviations from the plan: the plan expected the background pattern to stay hard-coded because an SVG data URI cannot read variables; storing the whole image in a variable solved it.
 - Open questions / follow-ups: the `blink` and `glitch` keyframes are also unused; decide in Phase 3. The dark palette comes next.
 - Verified by: `npm run typecheck` and `npm run build` pass; `grep` finds no colours in `src/` outside `variables.css`; every CSS variable used exists; the site looks the same at 375 and 1280 px.
+
+### [Phase 2 / Step 6] Dark theme palette: done
+- What changed: added a warm dark palette to `variables.css` for `[data-theme='dark']` and for `prefers-color-scheme: dark` (unless `data-theme='light'`); set `color-scheme` per theme; corrected the particle and cursor comments.
+- Decisions locked in: parchment is the light theme; `data-theme` on `<html>` holds a chosen theme and beats the OS setting; the dark values are written twice and both blocks must stay identical; particles and scanlines use the same values in both themes.
+- Deviations from the plan: none.
+- Open questions / follow-ups: the toggle comes in the next step, so hold the Netlify deploy until then. Existing light-theme contrast is below 4.5:1 for the footer text (about 3.7:1) and section subtitles (about 4.3:1); fix in the footer cleanup step.
+- Verified by: `npm run typecheck` and `npm run build` pass; both dark blocks are identical; light mode is unchanged; dark mode checked at 375 and 1280 px, lowest measured text contrast 4.62:1.
