@@ -48,9 +48,17 @@
   --wash-light: rgba(255, 255, 255, 0.55);
   --wash-brown: rgba(123, 85, 56, 0.18);
   --wash-green: rgba(54, 95, 77, 0.16);
+  --wash-corner: rgba(147, 110, 74, 0.26);
   --grid-line: rgba(111, 79, 52, 0.07);
+  --scanline: rgba(0, 0, 0, 0.03);
+  --noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23996f46' stroke-opacity='0.08'%3E%3Cpath d='M0 62h260M0 130h260M0 198h260'/%3E%3Cpath d='M62 0v260M130 0v260M198 0v260'/%3E%3C/g%3E%3C/svg%3E");
 
   /* custom cursor */
+  --particle-1: #00f5ff;
+  --particle-2: #ff2d78;
+  --particle-3: #a855f7;
+  --particle-4: #f59e0b;
+  --particle-5: #10b981;
   --cursor-halo: rgba(248, 240, 226, 0.75);
   --cursor-ring: rgba(110, 77, 47, 0.5);
 }

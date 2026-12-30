@@ -9,7 +9,7 @@ export function initParticles(): void {
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const particleCount = reducedMotion ? 10 : 20;
-  const colors = ['#00f5ff', '#ff2d78', '#a855f7', '#f59e0b', '#10b981'];
+  const colorCount = 5; // --particle-1 to --particle-5 in variables.css
 
   for (let i = 0; i < particleCount; i += 1) {
     const particle = document.createElement('div');
@@ -20,7 +20,7 @@ export function initParticles(): void {
       width: ${size}px;
       height: ${size}px;
       left: ${Math.random() * 100}%;
-      background: ${colors[Math.floor(Math.random() * colors.length)]};
+            background: var(--particle-${Math.floor(Math.random() * colorCount) + 1});
       animation-duration: ${Math.random() * 18 + 10}s;
       animation-delay: ${Math.random() * 10}s;
       --dx: ${(Math.random() - 0.5) * 120}px;
