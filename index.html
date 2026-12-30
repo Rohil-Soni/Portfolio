@@ -3,6 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try{
+        const theme = localStorage.getItem('theme');
+        if(theme === 'light' || theme === 'dark'){
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch {}
+    </script>
     <title>XR · Web · Game Developer Portfolio</title>
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&display=swap"
@@ -21,7 +30,17 @@
     <!-- HERO -->
     <section class="hero" id="homeSection">
       <div class="hero-bg"></div>
-      <div class="hero-grid"></div>
+      <div class="hero-grid">
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Dark Mode"
+          aria-pressed="false"
+          title="Switch light or dark mode"
+          hidden
+          ></button>
+      </div>
       <div class="hero-content">
         <div class="hero-tag">
           // Available for hire · Open to collaboration

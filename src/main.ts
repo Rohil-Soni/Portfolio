@@ -19,10 +19,12 @@ import { initStatsCounter } from './modules/stats';
 import { initHeroParallax } from './modules/parallax';
 import { initProjects } from './modules/projects';
 import { initContactForm } from './modules/contact';
+import { initThemeToggle } from './modules/theme';
 
 async function initPortfolioApp(): Promise<void> {
   const { perfLite } = initPerformanceMode();
-
+  
+  initThemeToggle();
   initCursor();
   initParticles();
   initStatsCounter();

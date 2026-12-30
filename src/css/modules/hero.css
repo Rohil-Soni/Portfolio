@@ -18,7 +18,52 @@
     radial-gradient(ellipse 65% 50% at 16% 70%, var(--wash-green) 0%, transparent 60%);
 }
 
+/* Light/dark theme button */
+.theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 11;
+  width: 44px;
+  height: 44px;
+  color: var(--text-strong);
+  background: linear-gradient(180deg, var(--button-top) 0%, var(--button-bottom) 100%);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Half-filled circle icon */
+.theme-toggle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.theme-toggle[aria-pressed='true'] {
+  transform: rotate(180deg);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent2);
+  outline-offset: 2px;
+}
+
+/* Desktop follows the OS setting, so the button is for phones and tablets only */
+@media (min-width: 64em) {
+  .theme-toggle {
+    display: none;
+  }
+}
+
 /* Grid lines */
+
 .hero-grid {
   position: absolute;
   inset: 0;

@@ -179,3 +179,10 @@
 - Deviations from the plan: none.
 - Open questions / follow-ups: the toggle comes in the next step, so hold the Netlify deploy until then. Existing light-theme contrast is below 4.5:1 for the footer text (about 3.7:1) and section subtitles (about 4.3:1); fix in the footer cleanup step.
 - Verified by: `npm run typecheck` and `npm run build` pass; both dark blocks are identical; light mode is unchanged; dark mode checked at 375 and 1280 px, lowest measured text contrast 4.62:1.
+
+### [Phase 2 / Step 7] Theme toggle with saved preference: done
+- What changed: added the toggle button and an inline theme script to `index.html`; added `src/modules/theme.ts`, wired into `src/main.ts`; added `.theme-toggle` styles to `hero.css`; added the `color-scheme` meta tag; updated the README module list.
+- Decisions locked in: the choice is saved in `localStorage` under `theme` as `light` or `dark`; with no saved choice the site follows the OS setting live; the inline script stays in `<head>` before the styles, so the wrong theme never flashes.
+- Deviations from the plan: the inline script sets `data-theme` only when a choice is saved, instead of always, because the CSS already handles the OS setting.
+- Open questions / follow-ups: the button sits in the hero, so visitors scroll up to reach it; revisit in Phase 3.
+- Verified by: `npm run typecheck` and `npm run build` pass; the choice survives a reload with no flash; the toggle works with mouse and keyboard; no horizontal scroll at 320, 375 and 1280 px.

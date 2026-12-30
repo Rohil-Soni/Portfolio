@@ -29,7 +29,7 @@ index.html            entry page (loads /src/main.ts)
 src/main.ts           entry point: imports CSS, starts each module
 src/modules/          one TypeScript module per feature
   performance.ts      detects weak devices / reduced motion, adds `perf-lite` to <body>
-  contact.ts  cursor.ts  particles.ts  projects.ts  stats.ts  parallax.ts
+  contact.ts  cursor.ts  particles.ts  projects.ts  stats.ts  parallax.ts  theme.ts
 src/css/modules/      CSS files, imported in order from main.ts (order = cascade)
 public/CNAME          copied as-is into dist/
 src/data/projects.ts  typed project data (18 projects; draft: true hides one)
