@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <script>
-      try{
-        const theme = localStorage.getItem('theme');
-        if(theme === 'light' || theme === 'dark'){
-          document.documentElement.setAttribute('data-theme', theme);
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.setAttribute("data-theme", theme);
         }
       } catch {}
     </script>
@@ -31,15 +31,15 @@
     <section class="hero" id="homeSection">
       <div class="hero-bg"></div>
       <div class="hero-grid">
-        <button
-          class="theme-toggle"
-          id="themeToggle"
-          type="button"
-          aria-label="Dark Mode"
-          aria-pressed="false"
-          title="Switch light or dark mode"
-          hidden
-          ></button>
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        type="button"
+        aria-label="Dark Mode"
+        aria-pressed="false"
+        title="Switch light or dark mode"
+        hidden
+      ></button>
       </div>
       <div class="hero-content">
         <div class="hero-tag">
