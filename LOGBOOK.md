@@ -186,3 +186,10 @@
 - Deviations from the plan: the inline script sets `data-theme` only when a choice is saved, instead of always, because the CSS already handles the OS setting.
 - Open questions / follow-ups: the button sits in the hero, so visitors scroll up to reach it; revisit in Phase 3.
 - Verified by: `npm run typecheck` and `npm run build` pass; the choice survives a reload with no flash; the toggle works with mouse and keyboard; no horizontal scroll at 320, 375 and 1280 px.
+
+### [Phase 2 / Step 7b] Fix theme toggle placement: done
+- What changed: moved the toggle button out of `.hero-grid` in `index.html`.
+- Decisions locked in: the toggle shows only below 1024 px (Rohil's call), and desktop follows the OS setting; `.hero-grid` stays empty, because its mask and animation affect anything inside it.
+- Deviations from the plan: Step 7 was merged with the button inside `.hero-grid`, so it was faded and drifting on phones, and hidden on desktop. The Step 7 PR text said this was fixed, but it was not until this step.
+- Open questions / follow-ups: none.
+- Verified by: `npm run typecheck` and `npm run build` pass; the button is solid, does not move and works at 375 and 1280 px in both themes.
