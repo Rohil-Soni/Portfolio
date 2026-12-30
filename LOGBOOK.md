@@ -165,3 +165,10 @@
 - Deviations from the plan: near-identical shades were merged, so some pixels differ by up to 10 out of 255 (not visible). Steps 2b and 3 both said the space in `contact.ts` was fixed, but the edit was in neither commit; it is fixed here.
 - Open questions / follow-ups: base, effects, animations and `particles.ts` still have hard-coded colours.
 - Verified by: `npm run typecheck` and `npm run build` pass; `grep` finds no hex/rgb colours in the three CSS files; every variable they use exists in `variables.css`; before and after screenshots match at 375 and 1280 px.
+
+### [Phase 2 / Step 5] Base, effects, animation and particle colours moved to variables: done
+- What changed: replaced the last hard-coded colours in `base.css`, `effects.css` and `src/modules/particles.ts` with variables; added 8 variables to `variables.css`; removed the unused `pulse` keyframes from `animations.css`.
+- Decisions locked in: `variables.css` is the only file that holds colours; the background pattern is a whole image in `--noise-image`, so a theme swaps the image; particles use `--particle-1` to `--particle-5`.
+- Deviations from the plan: the plan expected the background pattern to stay hard-coded because an SVG data URI cannot read variables; storing the whole image in a variable solved it.
+- Open questions / follow-ups: the `blink` and `glitch` keyframes are also unused; decide in Phase 3. The dark palette comes next.
+- Verified by: `npm run typecheck` and `npm run build` pass; `grep` finds no colours in `src/` outside `variables.css`; every CSS variable used exists; the site looks the same at 375 and 1280 px.

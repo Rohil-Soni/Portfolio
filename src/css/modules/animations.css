@@ -25,11 +25,6 @@
   to { opacity: 1; }
 }
 
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 15px var(--accent-color, var(--accent)); }
-  50% { box-shadow: 0 0 30px var(--accent-color, var(--accent)), 0 0 60px rgba(0,245,255,0.3); }
-}
-
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.2; }
