@@ -1,3 +1,4 @@
+import './css/modules/fonts.css';
 import './css/modules/variables.css';
 import './css/modules/base.css';
 import './css/modules/cursor.css';
@@ -14,9 +15,7 @@ import './css/modules/responsive.css';
 
 import { initPerformanceMode } from './modules/performance';
 import { initCursor } from './modules/cursor';
-import { initParticles } from './modules/particles';
 import { initStatsCounter } from './modules/stats';
-import { initHeroParallax } from './modules/parallax';
 import { initProjects } from './modules/projects';
 import { initContactForm } from './modules/contact';
 import { initThemeToggle } from './modules/theme';
@@ -26,12 +25,17 @@ async function initPortfolioApp(): Promise<void> {
   
   initThemeToggle();
   initCursor();
-  initParticles();
   initStatsCounter();
   initProjects();
   initContactForm();
 
+    // Decorative effects: weak devices and slow connections never download them.
   if (!perfLite) {
+    const [{ initParticles }, { initHeroParallax }] = await Promise.all([
+      import('./modules/particles'),
+      import('./modules/parallax'),
+    ]);
+    initParticles();
     initHeroParallax();
   }
 }
