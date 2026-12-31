@@ -200,3 +200,11 @@
 - Deviations from the plan: Steps 7 and 7b both said the toggle was moved out of `.hero-grid`, but the `index.html` edit was in neither merge; it is fixed here. The larger buttons and small text also apply on desktop.
 - Open questions / follow-ups: check on a real phone after the next Netlify deploy.
 - Verified by: `npm run typecheck` and `npm run build` pass; `grep` confirms `.hero-grid` is closed before the button; no horizontal scroll at 320, 375, 768, 1024 and 1440 px; the toggle is solid and does not move.
+- Verified by: `npm run typecheck` and `npm run build` pass; `grep` confirms `.hero-grid` is closed before the button; no horizontal scroll at 320, 375, 768, 1024 and 1440 px; the toggle is solid and does not move.
+
+### [Phase 2 / Step 9] Faster first load on slow connections: done
+- What changed: DM Sans and Fraunces are served from `public/fonts` through the new `fonts.css` and preloaded in `index.html`; `perf-lite` also turns on for `slow-2g`, `2g` and `3g`; particles and parallax load with dynamic `import()` only when not `perf-lite`; lite mode shows the hero text without a fade; `netlify.toml` sets one-year caching for `/assets/*` and `/fonts/*`.
+- Decisions locked in: fonts are self-hosted, Latin characters only; heavy or decorative modules load with `import()` behind the `perfLite` check; a replaced font file needs a new name because of the caching.
+- Deviations from the plan: preconnect and trimming font weights were not needed, because each self-hosted font is one file that covers every weight. The hero fade was removed in lite mode because it delayed the first visible text.
+- Open questions / follow-ups: measure again on the live site after the next Netlify deploy.
+- Verified by: `npm run typecheck` and `npm run build` pass; local test on simulated Slow 4G (375 px, median of 5): LCP 2452 ms to 1392 ms, fonts ready 2587 ms to 1806 ms, transfer 119 KB to 117 KB; Lighthouse mobile performance 96 to 100.

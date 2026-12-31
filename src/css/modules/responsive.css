@@ -92,3 +92,13 @@ footer {
     display: none;
   }
 }
+
+/* LITE MODE: show the hero text at once instead of fading it in */
+body.perf-lite .hero-tag,
+body.perf-lite .hero-name,
+body.perf-lite .hero-sub,
+body.perf-lite .hero-badges,
+body.perf-lite .scroll-hint {
+  opacity: 1;
+  animation: none;
+}
